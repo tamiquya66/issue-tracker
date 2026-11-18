@@ -16,3 +16,14 @@ document.querySelectorAll('.password-toggle').forEach((button) => {
         });
     });
 });
+
+const passwordResetForm = document.getElementById('password-reset-form');
+
+if (passwordResetForm) {
+    const status = document.getElementById('password-reset-status');
+
+    passwordResetForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        status.textContent = 'Отправка писем пока недоступна.';
+    });
+}
