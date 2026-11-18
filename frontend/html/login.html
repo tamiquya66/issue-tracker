@@ -6,6 +6,7 @@
     <title>Вход - Squash</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="shortcut icon" href="../assets/images/squash_logo_white.svg" type="image/x-icon">
+    <script src="../js/auth.js" defer></script>
 </head>
 <body>
     <main class="auth-page">
@@ -44,10 +45,13 @@
                         </div>
                         <div class="password-field">
                             <input type="password" id="password" name="password" placeholder="Введите пароль" autocomplete="current-password" required>
-                            <svg class="password-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                <path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z" stroke="currentColor" stroke-width="1.4" />
-                                <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.4" />
-                            </svg>
+                            <button type="button" class="password-toggle" aria-label="Показать пароль" aria-controls="password" aria-pressed="false">
+                                <svg class="password-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z" stroke="currentColor" stroke-width="1.4" />
+                                    <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.4" />
+                                    <path class="password-icon-slash" d="M3 3l14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                                </svg>
+                            </button>
                         </div>
                     </div>
 

@@ -59,13 +59,6 @@ p {
     gap: 10px;
 }
 
-.brand-caption::before {
-    content: "";
-    width: 15px;
-    height: 1px;
-    background-color: #888;
-}
-
 .brand-center {
     margin-top: 16px;
     text-align: center;
@@ -174,15 +167,41 @@ h1 {
     padding-right: 40px;
 }
 
-.password-icon {
+.password-field input::-ms-reveal {
+    display: none;
+}
+
+.password-toggle {
     position: absolute;
-    top: 50%;
-    right: 12px;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #a4a4a4;
+    cursor: pointer;
+}
+
+.password-toggle:focus-visible {
+    outline-offset: -4px;
+}
+
+.password-icon {
     width: 16px;
     height: 16px;
-    transform: translateY(-50%);
-    color: #a4a4a4;
-    pointer-events: none;
+}
+
+.password-icon-slash {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .password-icon-slash {
+    display: inline;
 }
 
 .auth-button {
