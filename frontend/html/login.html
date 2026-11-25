@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - Squash</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="shortcut icon" href="../assets/images/squash_logo_white.svg" type="image/x-icon">
+    <script src="../js/auth.js" defer></script>
+</head>
+<body>
+    <main class="auth-page">
+        <aside class="brand-panel" aria-label="О Squash">
+            <p class="brand-caption">Трекинг багов. Командная работа.</p>
+
+            <div class="brand-center">
+                <div class="brand">
+                    <img class="brand-logo" src="../assets/images/squash_logo_white.png" alt="">
+                    <strong>squash</strong>
+                </div>
+                <p>Squash - find it, plan it, squash it</p>
+            </div>
+
+            <footer class="brand-footer">
+                <span>Для студенческих проектов</span>
+                <span>© 2026</span>
+            </footer>
+        </aside>
+
+        <section class="auth-panel login-panel" aria-labelledby="auth-title">
+            <div class="auth-content">
+                <h1 id="auth-title">Вход</h1>
+                <p class="auth-description">Войдите, чтобы продолжить работу над проектами.</p>
+
+                <form class="auth-form" method="post">
+                    <div class="form-field">
+                        <label for="email">Электронная почта</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="username" required>
+                    </div>
+
+                    <div class="form-field">
+                        <div class="field-heading">
+                            <label for="password">Пароль</label>
+                            <a class="forgot-password" href="forgot-password.html">Забыли пароль?</a>
+                        </div>
+                        <div class="password-field">
+                            <input type="password" id="password" name="password" placeholder="Введите пароль" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle" aria-label="Показать пароль" aria-controls="password" aria-pressed="false">
+                                <svg class="password-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z" stroke="currentColor" stroke-width="1.4" />
+                                    <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.4" />
+                                    <path class="password-icon-slash" d="M3 3l14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="auth-button">
+                        Войти
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    Нет аккаунта?
+                    <a href="register.html">Зарегистрироваться</a>
+                </p>
+            </div>
+
+            <p class="auth-help">
+                <span class="help-icon" aria-hidden="true">?</span>
+                Нужна помощь? Напишите нам
+            </p>
+        </section>
+    </main>
+</body>
+</html>
