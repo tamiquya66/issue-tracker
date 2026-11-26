@@ -38,8 +38,10 @@
 
 .projects-brand {
     gap: 10px;
+    color: inherit;
     font-size: 21px;
     letter-spacing: -0.05em;
+    text-decoration: none;
 }
 
 .projects-profile {
@@ -399,6 +401,7 @@
 
 .card-button {
     justify-content: space-between;
+    text-decoration: none;
 }
 
 .create-project-card button {

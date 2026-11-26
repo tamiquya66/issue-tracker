@@ -33,10 +33,12 @@ const projects = [
         stats: { open: 8, overdue: 0, mine: 2 }
     },
     {
+        key: 'todo',
         title: 'To-do сайт',
-        description: 'Первая практика · 6 участников',
+        description: 'Первая практика · 4 участника',
         roles: ['Разработчик'],
-        stats: { open: 21, overdue: 4, mine: 7 }
+        managed: true,
+        stats: { open: 5, overdue: 1, mine: 2 }
     },
     {
         title: 'Короткое название',
@@ -163,9 +165,14 @@ function renderProjects() {
         });
         card.querySelector('[data-stat="overdue"]').classList.toggle('has-overdue', project.stats.overdue > 0);
         setupProjectMenu(card, project, canManageProject);
-        card.querySelector('.card-button').addEventListener('click', () => {
-            showDetails(project.title, project.description);
+        const params = new URLSearchParams({
+            project: project.key ?? '',
+            name: project.title,
+            description: project.description,
+            role
         });
+        roles.forEach((name) => params.append('projectRole', name));
+        card.querySelector('.card-button').href = `project.html?${params}`;
         projectList.append(card);
     });
 
