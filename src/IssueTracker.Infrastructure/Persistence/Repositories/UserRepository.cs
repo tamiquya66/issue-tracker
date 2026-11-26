@@ -1,3 +1,4 @@
+using IssueTracker.Shared.Pagination;
 using CSharpFunctionalExtensions;
 using IssueTracker.Application.Repositories;
 using IssueTracker.Domain.Users;
@@ -73,5 +74,29 @@ public sealed class UserRepository(
             .ToListAsync(cancellationToken);
 
         return users.SingleOrDefault();
+    }
+
+    public async Task<PagedResult<User>> SearchByProjectAsync(
+        UserSearchFilter filter,
+        CancellationToken cancellationToken)
+    {
+        var query = dbContext.Users
+            .AsNoTracking()
+            .Where(x => x.IsActive);
+
+        var total = await query.CountAsync(cancellationToken);
+
+        var items = await query
+            .OrderBy(x => x.Name)
+            .ThenBy(x => x.CreatedAt)
+            .Skip((filter.Page - 1) * filter.Limit)
+            .Take(filter.Limit)
+            .ToListAsync(cancellationToken);
+
+        return new PagedResult<User>(
+            items,
+            total,
+            filter.Page,
+            filter.Limit);
     }
 }

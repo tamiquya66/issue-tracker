@@ -1,6 +1,7 @@
+using CSharpFunctionalExtensions;
 using IssueTracker.Domain.Users;
 using IssueTracker.Shared;
-using CSharpFunctionalExtensions;
+using IssueTracker.Shared.Pagination;
 
 namespace IssueTracker.Application.Repositories;
 
@@ -22,5 +23,9 @@ public interface IUserRepository
 
     Task<User?> GetForUpdateAsync(
         UserId userId,
+        CancellationToken cancellationToken);
+
+    Task<PagedResult<User>> SearchByProjectAsync(
+        UserSearchFilter filter,
         CancellationToken cancellationToken);
 }

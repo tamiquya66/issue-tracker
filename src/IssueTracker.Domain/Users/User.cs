@@ -67,6 +67,26 @@ public sealed class User
             createdAt);
     }
 
+    public UnitResult<Error> UpdateDetails(
+        Email email,
+        string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return Errors.NameRequired();
+        }
+
+        Email = email;
+        Name = name.Trim();
+
+        return UnitResult.Success<Error>();
+    }
+
+    public void Deactivate()
+    {
+        IsActive = false;
+    }
+
     public static class Errors
     {
         public static Error PasswordHashRequired() =>
