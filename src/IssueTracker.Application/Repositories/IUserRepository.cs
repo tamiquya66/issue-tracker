@@ -2,10 +2,14 @@ using CSharpFunctionalExtensions;
 using IssueTracker.Domain.Users;
 using IssueTracker.Shared;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 using IssueTracker.Shared.Pagination;
 =======
 using CSharpFunctionalExtensions;
 using IssueTracker.Domain.ValueObjects;
+>>>>>>> Stashed changes
+=======
+using IssueTracker.Shared.Pagination;
 >>>>>>> Stashed changes
 
 namespace IssueTracker.Application.Repositories;

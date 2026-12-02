@@ -3,6 +3,7 @@ using IssueTracker.Shared.Abstractions;
 using IssueTracker.Shared.Decorators;
 using IssueTracker.Shared.Validation;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace IssueTracker.Application;
 
@@ -31,6 +32,9 @@ public static class DependencyInjection
         services.TryDecorate(
             typeof(IQueryHandler<,>),
             typeof(QueryValidationDecorator<,>));
+        
+        services.AddMediatR(cfg => 
+            cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
 
         return services;
     }
