@@ -149,7 +149,7 @@
     cursor: pointer;
 }
 
-.projects-button span {
+.projects-button span[aria-hidden="true"] {
     font-size: 16px;
     line-height: 1;
 }

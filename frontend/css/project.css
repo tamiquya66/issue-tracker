@@ -104,7 +104,7 @@
     border-color: #f2f2f2;
 }
 
-.overview-nav span {
+.overview-nav [data-count] {
     min-width: 20px;
     padding: 2px 5px;
     border-radius: 5px;
