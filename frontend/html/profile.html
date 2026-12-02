@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Profile - Squash">Профиль - Squash</title>
+    <link rel="icon" href="../assets/images/squash_logo_white.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <script src="../js/language.js" defer></script>
+    <script src="../js/demo-data.js" defer></script>
+    <script src="../js/workspace.js" defer></script>
+    <script src="../js/dialogs.js" defer></script>
+    <script src="../js/profile.js" defer></script>
+</head>
+<body class="projects-page">
+    <header class="projects-header" data-workspace-header></header>
+    <main class="projects-layout workspace-page">
+        <div id="page-back"></div>
+        <header class="page-heading">
+            <div><p id="project-label"></p><h1 data-en="Profile">Профиль</h1></div>
+            <div class="page-actions" id="page-actions"><button class="projects-button" id="sign-out" type="button" data-en="Sign out">Выйти</button></div>
+        </header>
+        <section class="overview-panel">
+            <form class="workspace-form" id="profile-form">
+                <div class="form-fields">
+                    <label><span data-en="First name">Имя</span><input name="firstName" required autocomplete="given-name"></label>
+                    <label><span data-en="Last name">Фамилия</span><input name="lastName" required autocomplete="family-name"></label>
+                </div>
+                <label>Email<input type="email" name="email" required autocomplete="email"></label>
+                <label class="check-field"><input name="emailNotifications" type="checkbox"><span data-en="Send copies of notifications by email">Копии уведомлений на email</span></label>
+                <p class="form-message" id="form-message" role="status"></p>
+                <div class="form-actions"><button class="projects-button primary-button" type="submit" data-en="Save">Сохранить</button><button class="projects-button" type="button" id="change-password" data-en="Change password">Сменить пароль</button></div>
+            </form>
+        </section>
+        <dialog class="projects-dialog" id="password-dialog" aria-labelledby="password-title">
+            <h2 id="password-title" data-en="Change password">Сменить пароль</h2>
+            <form class="workspace-form" id="password-form">
+                <label><span data-en="Current password">Текущий пароль</span><input type="password" name="current" autocomplete="current-password" required></label>
+                <label><span data-en="New password">Новый пароль</span><input type="password" name="password" autocomplete="new-password" required></label>
+                <label><span data-en="Confirm password">Повторите пароль</span><input type="password" name="confirmation" autocomplete="new-password" required></label>
+                <p class="form-message" id="password-message" role="status"></p>
+                <div class="dialog-actions"><button class="projects-button" type="button" data-close-dialog data-en="Cancel">Отмена</button><button class="projects-button primary-button" type="submit" data-en="Save">Сохранить</button></div>
+            </form>
+        </dialog>
+    </main>
+</body>
+</html>
