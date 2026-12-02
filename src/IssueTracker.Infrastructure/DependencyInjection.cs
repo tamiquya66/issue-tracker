@@ -1,6 +1,7 @@
 using IssueTracker.Application.Repositories;
 using IssueTracker.Application.Services;
 using IssueTracker.Infrastructure.Persistence;
+using IssueTracker.Infrastructure.Persistence.Demo;
 using IssueTracker.Infrastructure.Persistence.Repositories;
 using IssueTracker.Infrastructure.Security;
 using IssueTracker.Infrastructure.Services;
@@ -23,8 +24,16 @@ public static class DependencyInjection
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
-        services.AddSingleton<IDateTimeProvider, DateTimeProvider>();
         services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
+
+        return services.AddBugDemo();
+    }
+
+    public static IServiceCollection AddBugDemo(this IServiceCollection services)
+    {
+        services.AddSingleton<IDateTimeProvider, DateTimeProvider>();
+        services.AddSingleton<IBugProjectReader, InMemoryBugProjectReader>();
+        services.AddSingleton<IBugRepository, InMemoryBugRepository>();
 
         return services;
     }
