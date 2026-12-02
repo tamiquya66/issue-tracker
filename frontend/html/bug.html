@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Issue - Squash">Карточка бага - Squash</title>
+    <link rel="icon" href="../assets/images/squash_logo_white.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <script src="../js/language.js" defer></script>
+    <script src="../js/demo-data.js" defer></script>
+    <script src="../js/workspace.js" defer></script>
+    <script src="../js/dialogs.js" defer></script>
+    <script src="../js/attachments.js" defer></script>
+    <script src="../js/bug.js" defer></script>
+</head>
+<body class="projects-page">
+    <header class="projects-header" data-workspace-header></header>
+    <main class="projects-layout workspace-page">
+
+        <div id="page-back"></div>
+        <header class="page-heading">
+            <div><p id="project-label"></p><h1 id="bug-title"></h1></div>
+            <div class="page-actions" id="page-actions"></div>
+        </header>
+        <nav class="overview-nav" aria-label="Разделы бага" data-en-label="Issue sections">
+            <a href="#details" data-en="Details">Описание</a>
+            <a href="#history" data-en="History">История</a>
+        </nav>
+        <div class="detail-grid" id="bug-details">
+            <div>
+                <section class="overview-panel">
+                    <h2 data-en="Issue report">Баг-репорт</h2>
+                    <dl class="bug-details" id="report-details"></dl>
+                </section>
+                <section class="overview-panel">
+                    <h2 data-en="Attachments">Вложения</h2>
+                    <ul class="compact-list" id="attachments"></ul>
+                    <form class="workspace-form" id="attachment-form">
+                        <label><span data-en="Attach files">Прикрепить файлы</span><input type="file" name="attachments" multiple required></label>
+                        <div class="form-actions"><button class="projects-button" type="submit" data-en="Upload">Добавить</button></div>
+                    </form>
+                </section>
+                <section class="overview-panel">
+                    <h2 data-en="Comments">Комментарии</h2>
+                    <ul class="compact-list" id="comments"></ul>
+                    <form class="workspace-form" id="comment-form">
+                        <label><span data-en="Your comment">Ваш комментарий</span><textarea name="comment" rows="2" required></textarea></label>
+                        <div class="form-actions"><button class="projects-button" type="submit" data-en="Send">Отправить</button></div>
+                    </form>
+                </section>
+            </div>
+            <aside>
+                <section class="overview-panel">
+                    <h2 data-en="Planning and fix">Планирование и исправление</h2>
+                    <dl class="overview-facts" id="planning-details"></dl>
+                </section>
+            </aside>
+        </div>
+        <section class="overview-panel" id="history-panel" hidden>
+            <h2 data-en="History">История</h2>
+            <ul class="compact-list" id="history-list"></ul>
+        </section>
+        <p class="form-message" id="form-message" role="status"></p>
+        <dialog class="projects-dialog" id="bug-action" aria-labelledby="action-title">
+            <h2 id="action-title"></h2>
+            <form class="workspace-form" id="action-form">
+                <div class="form-fields" id="action-fields"></div>
+                <p class="form-message" id="action-message" role="status"></p>
+                <div class="dialog-actions">
+                    <button class="projects-button" type="button" data-close-dialog data-en="Cancel">Отмена</button>
+                    <button class="projects-button primary-button" type="submit" data-en="Confirm">Подтвердить</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+</body>
+</html>
