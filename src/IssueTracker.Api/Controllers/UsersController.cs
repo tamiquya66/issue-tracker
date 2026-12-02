@@ -20,20 +20,13 @@ public sealed class UsersController : ControllerBase
     [ProducesResponseType(typeof(GetUsersResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetByProject(
         [FromRoute] Guid projectId,
         [FromQuery] GetUsersRequest request,
         [FromServices] IQueryHandler<GetUsersResponse, GetUsersQuery> handler,
         CancellationToken cancellationToken)
     {
-        if (!TryGetCurrentUserId(out var requesterId))
-        {
-            return Unauthorized();
-        }
-
         var query = new GetUsersQuery(
-            requesterId,
             projectId,
             request.Page,
             request.Limit);
@@ -47,8 +40,6 @@ public sealed class UsersController : ControllerBase
             return result.Error.Type switch
             {
                 ErrorType.VALIDATION => BadRequest(result.Error),
-                ErrorType.UNAUTHORIZED => Unauthorized(result.Error),
-                ErrorType.NOT_FOUND => NotFound(result.Error),
                 _ => throw new InvalidOperationException(
                     $"Неожиданный тип ошибки: {result.Error.Type}")
             };
