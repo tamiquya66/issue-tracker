@@ -1,4 +1,6 @@
 using CSharpFunctionalExtensions;
+using IssueTracker.Domain.ProjectMembers;
+using IssueTracker.Domain.ValueObjects;
 using IssueTracker.Shared;
 
 namespace IssueTracker.Domain.Users;
@@ -13,9 +15,8 @@ public sealed class User
 
     public string Name { get; private set; } = null!;
 
-    public UserRole Role { get; private set; } = null!;
-
     public bool IsActive { get; private set; }
+    public UserRole Role { get; private set; } = null!;
 
     public DateTimeOffset CreatedAt { get; private set; }
 
@@ -36,7 +37,6 @@ public sealed class User
         Email = email;
         PasswordHash = passwordHash;
         Name = name;
-        Role = role;
         IsActive = true;
         CreatedAt = createdAt;
     }

@@ -4,6 +4,7 @@ using IssueTracker.Application.Repositories;
 using IssueTracker.Application.Services;
 using IssueTracker.Contracts.Auth;
 using IssueTracker.Domain.Users;
+using IssueTracker.Domain.ValueObjects;
 using IssueTracker.Shared;
 using IssueTracker.Shared.Abstractions;
 using Microsoft.Extensions.Logging;

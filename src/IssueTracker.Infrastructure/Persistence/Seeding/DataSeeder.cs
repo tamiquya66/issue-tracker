@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using IssueTracker.Application.Services;
+using IssueTracker.Domain.ProjectMembers;
 using IssueTracker.Domain.Users;
+using IssueTracker.Domain.ValueObjects;
 
 namespace IssueTracker.Infrastructure.Persistence.Seeding;
 
@@ -40,12 +42,14 @@ public sealed class DataSeeder(
 
         if (existingUser is not null)
         {
-            if (existingUser.Role != UserRole.Librarian)
+            /*
+            if (existingUser.Role != ProjectMemberRole.Librarian)
             {
                 throw new InvalidOperationException(
                     $"Пользователь {email} уже существует, " +
                     "но не имеет роли LIBRARIAN");
             }
+            */
 
             if (!existingUser.IsActive)
             {
@@ -67,7 +71,7 @@ public sealed class DataSeeder(
             emailResult.Value,
             passwordHash,
             name,
-            UserRole.Librarian,
+            UserRole.TeamLead,
             dateTimeProvider.UtcNow);
 
         if (userResult.IsFailure)
@@ -81,7 +85,7 @@ public sealed class DataSeeder(
         await dbContext.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "Создан библиотекарь {Email}",
+            "Создан руководитель проекта {Email}",
             email);
     }
 }

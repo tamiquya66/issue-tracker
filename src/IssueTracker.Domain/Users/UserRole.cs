@@ -5,8 +5,9 @@ namespace IssueTracker.Domain.Users;
 
 public sealed record UserRole
 {
-    public static UserRole Reader { get; } = new("READER");
-    public static UserRole Librarian { get; } = new("LIBRARIAN");
+    public static UserRole TeamLead { get; } = new("TEAM_LEAD");
+    public static UserRole Developer { get; } = new("DEVELOPER");
+    public static UserRole Tester { get; } = new("TESTER");
 
     public string Value { get; }
 
@@ -24,8 +25,9 @@ public sealed record UserRole
 
         var role = value.Trim().ToUpperInvariant() switch
         {
-            "READER" => Reader,
-            "LIBRARIAN" => Librarian,
+            "TEAM_LEAD" => TeamLead,
+            "DEVELOPER" => Developer,
+            "TESTER" => Tester,
             _ => null
         };
 

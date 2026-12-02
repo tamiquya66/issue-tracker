@@ -3,11 +3,8 @@ using System.Text.RegularExpressions;
 using CSharpFunctionalExtensions;
 using IssueTracker.Shared;
 
-namespace IssueTracker.Domain.Users;
+namespace IssueTracker.Domain.ValueObjects;
 
-/// <summary>
-/// Адрес электронной почты пользователя.
-/// </summary>
 public sealed record Email
 {
     public string Value { get; }
@@ -17,9 +14,6 @@ public sealed record Email
         Value = value;
     }
 
-    /// <summary>
-    /// Создание адреса электронной почты.
-    /// </summary>
     public static Result<Email, Error> Create(string? email)
     {
         if (string.IsNullOrWhiteSpace(email))

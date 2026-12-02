@@ -2,6 +2,7 @@ using IssueTracker.Shared.Pagination;
 using CSharpFunctionalExtensions;
 using IssueTracker.Application.Repositories;
 using IssueTracker.Domain.Users;
+using IssueTracker.Domain.ValueObjects;
 using IssueTracker.Shared;
 using Microsoft.EntityFrameworkCore;
 

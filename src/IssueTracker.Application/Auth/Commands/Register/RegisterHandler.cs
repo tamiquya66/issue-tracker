@@ -4,7 +4,9 @@ using IssueTracker.Application.Errors;
 using IssueTracker.Application.Repositories;
 using IssueTracker.Application.Services;
 using IssueTracker.Contracts.Auth;
+using IssueTracker.Domain.ProjectMembers;
 using IssueTracker.Domain.Users;
+using IssueTracker.Domain.ValueObjects;
 using IssueTracker.Shared;
 using IssueTracker.Shared.Abstractions;
 using Microsoft.Extensions.Logging;
@@ -45,7 +47,7 @@ public sealed class RegisterHandler(
             emailResult.Value,
             passwordHash,
             command.Name,
-            UserRole.Reader,
+            UserRole.Developer,
             dateTimeProvider.UtcNow);
 
         if (userResult.IsFailure)

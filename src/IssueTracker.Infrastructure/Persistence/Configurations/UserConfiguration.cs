@@ -1,4 +1,6 @@
+using IssueTracker.Domain.ProjectMembers;
 using IssueTracker.Domain.Users;
+using IssueTracker.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

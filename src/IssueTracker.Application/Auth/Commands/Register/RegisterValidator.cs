@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using IssueTracker.Domain.Users;
+using IssueTracker.Domain.ValueObjects;
 using IssueTracker.Shared.Extensions;
 
 namespace IssueTracker.Application.Auth.Commands.Register;
