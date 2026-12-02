@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Project settings - Squash">Настройки проекта - Squash</title>
+    <link rel="icon" href="../assets/images/squash_logo_white.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <script src="../js/language.js" defer></script>
+    <script src="../js/demo-data.js" defer></script>
+    <script src="../js/workspace.js" defer></script>
+    <script src="../js/dialogs.js" defer></script>
+    <script src="../js/project-settings.js" defer></script>
+</head>
+<body class="projects-page">
+    <header class="projects-header" data-workspace-header></header>
+    <main class="projects-layout workspace-page">
+        <div id="page-back"></div>
+        <header class="page-heading">
+            <div><p id="project-label"></p><h1 data-en="Project settings">Настройки проекта</h1></div>
+            <div class="page-actions" id="page-actions"></div>
+        </header>
+        <section class="overview-panel">
+            <form class="workspace-form" id="settings-form">
+                <label><span data-en="Name">Название</span><input name="name" required></label>
+                <label><span data-en="Key">Ключ</span><input name="key" required pattern="[A-Za-z0-9]+" placeholder="TODO"></label>
+                <label><span data-en="Description">Описание</span><textarea name="description"></textarea></label>
+                <p class="form-message" id="form-message" role="status"></p>
+                <div class="form-actions"><button class="projects-button primary-button" type="submit" data-en="Save">Сохранить</button></div>
+            </form>
+        </section>
+        <section class="overview-panel">
+            <h2 data-en="Project status">Статус проекта</h2>
+            <p id="project-status"></p>
+            <div class="form-actions">
+                <button class="projects-button" type="button" id="archive-project"></button>
+                <button class="projects-button danger-button" type="button" id="delete-project" data-en="Delete project">Удалить проект</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

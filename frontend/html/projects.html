@@ -7,39 +7,32 @@
     <link rel="icon" href="../assets/images/squash_logo_white.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <script src="../js/language.js" defer></script>
+    <script src="../js/demo-data.js" defer></script>
+    <script src="../js/workspace.js" defer></script>
     <script src="../js/dialogs.js" defer></script>
     <script src="../js/projects.js" defer></script>
 </head>
 <body class="projects-page">
-    <header class="projects-header">
-        <div class="projects-layout header-content">
-            <div class="projects-brand">
-                <img src="../assets/images/squash_logo_white.svg" width="32" height="32" alt="">
-                <strong>squash</strong>
-            </div>
-            <div class="projects-profile">
-                Иванов И.
-                <span class="profile-avatar" aria-hidden="true">ИИ</span>
-            </div>
-        </div>
-    </header>
+    <header class="projects-header" data-workspace-header></header>
 
     <main class="projects-layout projects-main">
         <div class="projects-heading">
-            <h1>Мои проекты</h1>
+            <h1 data-en="My projects">Мои проекты</h1>
             <div class="projects-actions">
                 <label class="archive-toggle">
                     <input type="checkbox" id="show-archived" role="switch" aria-controls="project-list">
-                    Архивные
+                    <span data-en="Archived">Архивные</span>
                 </label>
                 <button class="projects-button primary-button" type="button" data-create-project hidden>
-                    <span aria-hidden="true">+</span> Новый проект
+                    <span aria-hidden="true">+</span> <span data-en="New project">Новый проект</span>
                 </button>
             </div>
         </div>
 
         <section class="invitations-panel" aria-labelledby="invitations-title">
-            <h2 id="invitations-title">Приглашения <span class="section-count" id="invitation-count"></span></h2>
+            <h2 id="invitations-title"><span data-en="Invitations">Приглашения</span> <span class="section-count" id="invitation-count"></span></h2>
             <ul class="invitation-list" id="invitation-list"></ul>
         </section>
 
@@ -58,7 +51,7 @@
                 <p></p>
             </div>
             <span class="invitation-date"></span>
-            <button class="projects-button" type="button">Открыть приглашение <span aria-hidden="true">→</span></button>
+            <a class="projects-button stack-link"><span data-en="Open invitation">Открыть приглашение</span> <span aria-hidden="true">→</span></a>
         </li>
     </template>
 
@@ -69,20 +62,21 @@
                 <details class="project-menu" name="project-actions">
                     <summary aria-label="Действия с проектом"><span aria-hidden="true">⋯</span></summary>
                     <div class="project-menu-actions">
-                        <button type="button" data-project-action="archive" hidden>В архив</button>
-                        <button type="button" class="project-danger" data-project-action="delete" hidden>Удалить проект</button>
-                        <button type="button" data-project-action="leave" hidden>Выйти из проекта</button>
+                        <button type="button" data-project-action="archive" hidden data-en="Archive">В архив</button>
+                        <button type="button" data-project-action="restore" data-en="Restore" hidden>Восстановить</button>
+                        <button type="button" class="project-danger" data-project-action="delete" hidden data-en="Delete project">Удалить проект</button>
+                        <button type="button" data-project-action="leave" hidden data-en="Leave project">Выйти из проекта</button>
                     </div>
                 </details>
             </div>
             <p class="project-description"></p>
-            <ul class="project-roles" aria-label="Мои роли"></ul>
+            <ul class="project-roles" aria-label="Мои роли" data-en-label="My roles"></ul>
             <dl class="project-stats">
-                <div><dt>Открытые</dt><dd data-stat="open"></dd></div>
-                <div><dt>Просроченные</dt><dd data-stat="overdue"></dd></div>
-                <div><dt>Мои задачи</dt><dd data-stat="mine"></dd></div>
+                <div><dt data-en="Open">Открытые</dt><dd data-stat="open"></dd></div>
+                <div><dt data-en="Overdue">Просроченные</dt><dd data-stat="overdue"></dd></div>
+                <div><dt data-en="Assigned to me">Мои задачи</dt><dd data-stat="mine"></dd></div>
             </dl>
-            <a class="projects-button card-button">Открыть проект <span aria-hidden="true">→</span></a>
+            <a class="projects-button card-button"><span data-en="Open project">Открыть проект</span> <span aria-hidden="true">→</span></a>
         </li>
     </template>
 
@@ -90,43 +84,31 @@
         <li class="create-project-card">
             <button type="button">
                 <span class="create-project-icon" aria-hidden="true">+</span>
-                Новый проект
-                <span class="create-project-caption">Создайте проект и пригласите команду</span>
+                <span data-en="New project">Новый проект</span>
+                <span class="create-project-caption" data-en="Create a project and invite the team">Создайте проект и пригласите команду</span>
             </button>
         </li>
     </template>
 
-    <dialog class="projects-dialog" id="details-dialog" aria-labelledby="details-title">
-        <h2 id="details-title"></h2>
-        <p id="details-text"></p>
-        <form method="dialog">
-            <button class="projects-button" type="submit">Закрыть</button>
-        </form>
-    </dialog>
-
-    <dialog class="projects-dialog" id="project-action-dialog" aria-labelledby="project-action-title" aria-describedby="project-action-text">
-        <h2 id="project-action-title"></h2>
-        <p id="project-action-text"></p>
-        <form class="dialog-actions" method="dialog">
-            <button class="projects-button" type="submit" value="cancel" autofocus>Отмена</button>
-            <button class="projects-button danger-button" type="submit" value="confirm" id="confirm-project-action"></button>
-        </form>
-    </dialog>
-
     <dialog class="projects-dialog" id="create-project-dialog" aria-labelledby="create-project-title">
-        <h2 id="create-project-title">Новый проект</h2>
+        <h2 id="create-project-title" data-en="New project">Новый проект</h2>
         <form id="create-project-form">
             <div class="form-field">
-                <label for="project-name">Название</label>
+                <label for="project-name" data-en="Name">Название</label>
                 <input id="project-name" name="name" type="text" required maxlength="100" pattern=".*\S.*" autofocus>
             </div>
             <div class="form-field">
-                <label for="project-description">Описание</label>
+                <label for="project-key" data-en="Key">Ключ</label>
+                <input id="project-key" name="key" required pattern="[A-Za-z0-9]+" placeholder="TODO">
+            </div>
+            <div class="form-field">
+                <label for="project-description" data-en="Description">Описание</label>
                 <input id="project-description" name="description" type="text" maxlength="160">
             </div>
+            <p class="form-message" id="create-message" role="status"></p>
             <div class="dialog-actions">
-                <button class="projects-button" type="submit" formmethod="dialog" formnovalidate>Отмена</button>
-                <button class="projects-button primary-button" type="submit">Создать</button>
+                <button class="projects-button" type="submit" formmethod="dialog" formnovalidate data-en="Cancel">Отмена</button>
+                <button class="projects-button primary-button" type="submit" data-en="Create">Создать</button>
             </div>
         </form>
     </dialog>
