@@ -11,6 +11,7 @@ public sealed class UnitOfWork(
     AppDbContext dbContext) : IUnitOfWork
 {
     private const string EmailUniqueConstraint = "users_email_key";
+    private const string ProjectKeyUniqueConstraint = "projects_key_key";
 
     public async Task<Result<int, Error>> SaveChangesAsync(
         CancellationToken cancellationToken)
@@ -27,6 +28,15 @@ public sealed class UnitOfWork(
                   })
         {
             return AuthErrors.EmailAlreadyExists();
+        }
+        catch (DbUpdateException exception)
+            when (exception.InnerException is PostgresException
+                  {
+                      SqlState: PostgresErrorCodes.UniqueViolation,
+                      ConstraintName: ProjectKeyUniqueConstraint
+                  })
+        {
+            return CommonErrors.Conflict("project.key.already.exists", "Проект с таким ключом уже существует", "key");
         }
     }
 

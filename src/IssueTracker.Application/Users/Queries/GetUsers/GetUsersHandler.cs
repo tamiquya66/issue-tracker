@@ -1,13 +1,16 @@
 using CSharpFunctionalExtensions;
+using IssueTracker.Application.Errors;
 using IssueTracker.Application.Repositories;
 using IssueTracker.Contracts.Users;
+using IssueTracker.Domain.Users;
 using IssueTracker.Shared;
 using IssueTracker.Shared.Abstractions;
 
 namespace IssueTracker.Application.Users.Queries.GetUsers;
 
 public sealed class GetUsersHandler(
-    IUserRepository userRepository)
+    IUserRepository userRepository,
+    IProjectRepository projectRepository)
     : IQueryHandler<GetUsersResponse, GetUsersQuery>
 {
     private const int MaxLimit = 100;
@@ -38,6 +41,17 @@ public sealed class GetUsersHandler(
                 "pagination.limit.invalid",
                 $"Размер страницы должен быть от 1 до {MaxLimit}",
                 "limit");
+        }
+
+        var requester = UserId.Create(query.RequesterId);
+        if (requester.IsFailure)
+        {
+            return AuthErrors.InvalidToken();
+        }
+
+        if (await projectRepository.GetForUserAsync(query.ProjectId, requester.Value, cancellationToken) is null)
+        {
+            return ProjectErrors.NotFound();
         }
 
         var filter = new UserSearchFilter(

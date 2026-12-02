@@ -82,16 +82,20 @@ public sealed class UserRepository(
     {
         var query = dbContext.Users
             .AsNoTracking()
-            .Where(x => x.IsActive);
+            .Where(user => user.IsActive && dbContext.ProjectMembers.Any(member =>
+                member.ProjectId == filter.ProjectId && member.UserId == user.Id && member.IsActive));
 
         var total = await query.CountAsync(cancellationToken);
 
-        var items = await query
-            .OrderBy(x => x.Name)
-            .ThenBy(x => x.CreatedAt)
-            .Skip((filter.Page - 1) * filter.Limit)
-            .Take(filter.Limit)
-            .ToListAsync(cancellationToken);
+        var offset = ((long)filter.Page - 1) * filter.Limit;
+        var items = offset >= total
+            ? []
+            : await query.OrderBy(user => user.Name)
+                .ThenBy(user => user.CreatedAt)
+                .ThenBy(user => user.Id)
+                .Skip((int)offset)
+                .Take(filter.Limit)
+                .ToListAsync(cancellationToken);
 
         return new PagedResult<User>(
             items,

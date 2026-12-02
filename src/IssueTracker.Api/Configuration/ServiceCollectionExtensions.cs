@@ -16,8 +16,7 @@ public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddApplicationDependencies(
         this IServiceCollection services,
-        IConfiguration configuration,
-        bool bugsOnly = false)
+        IConfiguration configuration)
     {
         services.AddOptions<JwtOptions>()
             .Bind(configuration.GetSection(JwtOptions.SectionName))
@@ -34,7 +33,7 @@ public static class ServiceCollectionExtensions
                 .Enrich.FromLogContext()
                 .WriteTo.Console(formatProvider: CultureInfo.InvariantCulture));
 
-        var controllers = services.AddControllers(options =>
+        services.AddControllers(options =>
             {
                 options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
             })
@@ -46,12 +45,6 @@ public static class ServiceCollectionExtensions
                 options.JsonSerializerOptions.DictionaryKeyPolicy =
                     JsonNamingPolicy.SnakeCaseLower;
             });
-
-        if (bugsOnly)
-        {
-            controllers.ConfigureApplicationPartManager(parts =>
-                parts.FeatureProviders.Add(new BugsDemoControllerFeatureProvider()));
-        }
 
         services.AddSwaggerGen(options =>
         {
@@ -108,19 +101,11 @@ public static class ServiceCollectionExtensions
 
         services.AddAuthorization();
 
-        if (bugsOnly)
-        {
-            services.AddBugDemo();
-        }
-        else
-        {
-            var connectionString = configuration.GetConnectionString("DefaultConnection")
-                                   ?? throw new InvalidOperationException(
-                                       "Не задана строка подключения к PostgreSQL.");
-            services.AddInfrastructure(connectionString);
-        }
-
-        services.AddApplication(bugsOnly);
+        var connectionString = configuration.GetConnectionString("DefaultConnection")
+                               ?? throw new InvalidOperationException(
+                                   "Не задана строка подключения к PostgreSQL.");
+        services.AddInfrastructure(connectionString);
+        services.AddApplication();
 
         return services;
     }

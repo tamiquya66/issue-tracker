@@ -1,5 +1,4 @@
 using FluentValidation;
-using IssueTracker.Application.Bugs;
 using IssueTracker.Shared.Abstractions;
 using IssueTracker.Shared.Decorators;
 using IssueTracker.Shared.Validation;
@@ -10,8 +9,7 @@ namespace IssueTracker.Application;
 public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(
-        this IServiceCollection services,
-        bool bugsOnly = false)
+        this IServiceCollection services)
     {
         var assembly = typeof(DependencyInjection).Assembly;
 
@@ -19,10 +17,8 @@ public static class DependencyInjection
 
         services.Scan(scan => scan.FromAssemblies(assembly)
             .AddClasses(classes => classes.AssignableToAny(
-                    typeof(ICommandHandler<,>),
-                    typeof(IQueryHandler<,>))
-                .Where(type => !bugsOnly || type.Namespace?.StartsWith(
-                    typeof(BugData).Namespace + ".", StringComparison.Ordinal) == true))
+                typeof(ICommandHandler<,>),
+                typeof(IQueryHandler<,>)))
             .AsSelfWithInterfaces()
             .WithScopedLifetime());
 

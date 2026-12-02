@@ -33,9 +33,11 @@ public sealed class CreateBugHandler(
             return softwareError;
         }
 
-        var bug = await bugs.CreateAsync(command.ProjectId, membership.Project.Key, command.UserId, report,
+        var bug = await bugs.CreateAsync(command.ProjectId, command.UserId, report,
             clock.UtcNow, cancellationToken);
 
-        return bug.ToResponse(BugAccessPolicy.AvailableActions(bug, membership, command.UserId));
+        return bug is null
+            ? ProjectErrors.NotFound()
+            : bug.ToResponse(BugAccessPolicy.AvailableActions(bug, membership, command.UserId));
     }
 }
