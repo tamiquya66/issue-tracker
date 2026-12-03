@@ -1,4 +1,4 @@
-using IssueTracker.Application.Repositories;
+﻿using IssueTracker.Application.Repositories;
 using IssueTracker.Application.Services;
 using IssueTracker.Infrastructure.Persistence;
 using IssueTracker.Infrastructure.Persistence.Demo;
@@ -34,6 +34,9 @@ public static class DependencyInjection
         services.AddSingleton<IDateTimeProvider, DateTimeProvider>();
         services.AddSingleton<IBugProjectReader, InMemoryBugProjectReader>();
         services.AddSingleton<IBugRepository, InMemoryBugRepository>();
+        services.AddSingleton<ICommentRepository, InMemoryCommentRepository>();
+        services.AddSingleton<IAttachmentRepository, InMemoryAttachmentRepository>();
+        services.AddSingleton<IFileStorage, InMemoryFileStorage>();
 
         return services;
     }
