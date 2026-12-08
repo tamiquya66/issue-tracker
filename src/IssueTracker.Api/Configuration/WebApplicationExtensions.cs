@@ -50,6 +50,8 @@ public static class WebApplicationExtensions
     {
         await using var scope = app.Services.CreateAsyncScope();
 
+        /*
+
         var seeder = scope.ServiceProvider.GetRequiredService<DataSeeder>();
 
         app.Logger.LogInformation("Начало сидирования данных библиотеки");
@@ -57,5 +59,8 @@ public static class WebApplicationExtensions
         await seeder.SeedAsync(cancellationToken);
 
         app.Logger.LogInformation("Сидирование данных библиотеки завершено");
+        
+        */
+
     }
 }

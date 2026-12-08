@@ -11,7 +11,7 @@ public sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.ToTable("users", table =>
             table.HasCheckConstraint(
                 "ck_users_role",
-                "role IN ('READER', 'LIBRARIAN')"));
+                "role IN ('USER', 'TEAM_MEMBER', 'MANAGER', 'DEVELOPER', 'TESTER')"));
 
         builder.HasKey(x => x.Id);
 

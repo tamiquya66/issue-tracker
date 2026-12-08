@@ -17,6 +17,8 @@ try
     var bugsOnly = builder.Environment.IsDevelopment()
                    && builder.Configuration.GetValue<bool>("BugsDemo:SkipDatabase");
     builder.WebHost.UseUrls(bugsOnly ? "http://127.0.0.1:5000" : "http://0.0.0.0:5000");
+
+    builder.WebHost.UseUrls(bugsOnly ? "http://127.0.0.1:5002" : "http://0.0.0.0:5002");
     builder.Services.AddApplicationDependencies(builder.Configuration, bugsOnly);
 
     var app = builder.Build();

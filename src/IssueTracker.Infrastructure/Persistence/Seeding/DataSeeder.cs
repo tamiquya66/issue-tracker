@@ -13,10 +13,11 @@ public sealed class DataSeeder(
 {
     public async Task SeedAsync(CancellationToken cancellationToken = default)
     {
-        await SeedUserAsync(cancellationToken);
+        // await SeedUserAsync(cancellationToken);
     }
 
     // ЭТО ПРИМЕР ЗАПОЛНЕНИЯ
+/*
     private async Task SeedUserAsync(
         CancellationToken cancellationToken)
     {
@@ -84,4 +85,5 @@ public sealed class DataSeeder(
             "Создан библиотекарь {Email}",
             email);
     }
+    */
 }
