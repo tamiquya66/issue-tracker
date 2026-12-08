@@ -71,7 +71,7 @@ public sealed class DataSeeder(
             emailResult.Value,
             passwordHash,
             name,
-            UserRole.TeamLead,
+            UserRole.Manager,
             dateTimeProvider.UtcNow);
 
         if (userResult.IsFailure)

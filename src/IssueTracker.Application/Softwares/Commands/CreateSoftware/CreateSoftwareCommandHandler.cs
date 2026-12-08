@@ -24,7 +24,7 @@ public class CreateSoftwareCommandHandler : IRequestHandler<CreateSoftwareComman
         var project = await _projectRepository.GetForUserAsync(request.ProjectId, request.UserId, cancellationToken)
                       ?? throw new KeyNotFoundException("Проект не найден.");
 
-        // проверка роли Менеджер проекта
+        // проверка роли Менеджер проекта!!!!!!!!!!!!!
         // if (!project.IsManager(request.CurrentUserId)) throw new UnauthorizedAccessException();
 
         var software = new Domain.Softwares.Software(

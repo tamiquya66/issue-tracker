@@ -37,6 +37,7 @@ public sealed class User
         Email = email;
         PasswordHash = passwordHash;
         Name = name;
+        Role = role;
         IsActive = true;
         CreatedAt = createdAt;
     }

@@ -3,6 +3,7 @@ using IssueTracker.Application.Errors;
 using IssueTracker.Application.Repositories;
 using IssueTracker.Contracts.Users;
 using IssueTracker.Domain.Users;
+using IssueTracker.Domain.ValueObjects;
 using IssueTracker.Shared;
 using IssueTracker.Shared.Abstractions;
 using Microsoft.Extensions.Logging;

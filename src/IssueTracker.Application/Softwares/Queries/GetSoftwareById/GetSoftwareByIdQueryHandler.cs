@@ -1,8 +1,9 @@
 using IssueTracker.Application.Repositories;
+using IssueTracker.Application.Softwares.Queries.GetSoftwareById;
 using IssueTracker.Contracts.Softwares;
 using MediatR;
 
-namespace IssueTracker.Application.Software.Queries.GetSoftwareById;
+namespace IssueTracker.Application.Softwares.Queries.GetSoftwareById;
 
 public class GetSoftwareByIdQueryHandler
     : IRequestHandler<GetSoftwareByIdQuery, SoftwareDetailsResponse>

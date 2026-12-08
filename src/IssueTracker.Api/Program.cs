@@ -1,6 +1,8 @@
 using System.Globalization;
 using IssueTracker.Api.Configuration;
 using DotNetEnv;
+using IssueTracker.Application.Repositories;
+using IssueTracker.Infrastructure.Persistence.Repositories;
 using Serilog;
 
 Log.Logger = new LoggerConfiguration()
@@ -16,6 +18,8 @@ try
     var builder = WebApplication.CreateBuilder(args);
     builder.WebHost.UseUrls("http://0.0.0.0:5002");
     builder.Services.AddApplicationDependencies(builder.Configuration);
+    builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+    builder.Services.AddScoped<ISoftwareRepository, SoftwareRepository>();
 
     var app = builder.Build();
 
