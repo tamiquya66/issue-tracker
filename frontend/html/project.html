@@ -10,9 +10,10 @@
     <link rel="stylesheet" href="../css/project.css">
     <link rel="stylesheet" href="../css/workspace.css">
     <script src="../js/language.js" defer></script>
-    <script src="../js/demo-data.js" defer></script>
+    <script src="../js/api.js" defer></script>
     <script src="../js/workspace.js" defer></script>
     <script src="../js/dialogs.js" defer></script>
+    <script src="../js/invite-member.js" defer></script>
     <script src="../js/project.js" defer></script>
 </head>
 <body class="projects-page">
@@ -32,7 +33,7 @@
             </div>
             <div class="overview-actions">
                 <a class="projects-button" data-project-link="edit-project" data-en="Edit" hidden>Изменить</a>
-                <a class="projects-button" data-project-link="invite-member" data-en="Invite member" hidden>Пригласить участника</a>
+                <button class="projects-button" id="invite-member" type="button" data-en="Invite member" hidden>Пригласить участника</button>
                 <a class="projects-button primary-button" data-project-link="report-bug" data-en="Report issue" hidden>Завести баг</a>
             </div>
         </div>
@@ -63,7 +64,7 @@
                                 <tr>
                                     <th scope="col" data-en="Issue">Баг</th>
                                     <th scope="col" data-en="Status">Статус</th>
-                                    <th scope="col" data-en="Priority">Приоритет</th>
+                                    <th scope="col" data-en="Severity">Серьёзность</th>
                                     <th scope="col" data-en="Software / Version">ПО / Версия</th>
                                 </tr>
                             </thead>

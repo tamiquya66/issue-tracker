@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../css/project.css">
     <link rel="stylesheet" href="../css/workspace.css">
     <script src="../js/language.js" defer></script>
-    <script src="../js/demo-data.js" defer></script>
+    <script src="../js/api.js" defer></script>
     <script src="../js/workspace.js" defer></script>
     <script src="../js/dialogs.js" defer></script>
     <script src="../js/invitation.js" defer></script>
@@ -30,10 +30,13 @@
                 <div><dt data-en="Roles">Роли</dt><dd id="invited-role"></dd></div>
                 <div><dt data-en="Date">Дата</dt><dd id="invited-date"></dd></div>
             </dl>
-            <div class="form-actions">
-                <button class="projects-button primary-button" id="accept" type="button" data-en="Accept">Принять</button>
-                <button class="projects-button" id="decline" type="button" data-en="Decline">Отклонить</button>
-            </div>
+            <form class="workspace-form" id="invitation-form">
+                <p class="form-message" id="invitation-message" role="status"></p>
+                <div class="form-actions">
+                    <button class="projects-button primary-button" id="accept" type="submit" value="accept" data-en="Accept">Принять</button>
+                    <button class="projects-button" id="decline" type="submit" value="decline" data-en="Decline">Отклонить</button>
+                </div>
+            </form>
         </section>
     </main>
 </body>

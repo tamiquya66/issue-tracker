@@ -20,12 +20,6 @@ const Dialogs = (() => {
     });
 
     function open(dialog) {
-        if (!dialog.querySelector('.language-toggle')) {
-            const toggle = document.createElement('button');
-            toggle.type = 'button';
-            toggle.className = 'language-toggle dialog-language';
-            dialog.append(toggle);
-        }
         Language.apply();
         dialog.showModal();
     }

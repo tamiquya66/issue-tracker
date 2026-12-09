@@ -1,70 +1,77 @@
 const Attachments = (() => {
-    let databasePromise;
+    const imageTypes = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp']);
+    const listForBug = (bugId) => Api.request(Api.bugPath(bugId) + '/attachments');
+    const readFile = (id) => Api.request('/attachments/' + encodeURIComponent(id) + '/download', { blob: true });
 
-    function database() {
-        databasePromise ??= new Promise((resolve, reject) => {
-            const request = indexedDB.open('squash-attachments', 1);
-            request.onupgradeneeded = () => request.result.createObjectStore('files');
-            request.onsuccess = () => resolve(request.result);
-            request.onerror = () => reject(request.error);
-        });
-        return databasePromise;
+    async function upload(bugId, file, commentId) {
+        const data = new FormData();
+        data.append('file', file);
+        if (commentId) data.append('comment_id', commentId);
+        return Api.request(Api.bugPath(bugId) + '/attachments', { method: 'POST', data });
     }
 
-    async function add(files) {
-        const entries = Array.from(files, (file) => ({ id: Workspace.id(), file }));
-        if (entries.length === 0) return [];
-        const db = await database();
-        await new Promise((resolve, reject) => {
-            const transaction = db.transaction('files', 'readwrite');
-            const store = transaction.objectStore('files');
-            for (const entry of entries) store.add(entry.file, entry.id);
-            transaction.oncomplete = resolve;
-            transaction.onabort = () => reject(transaction.error);
-            transaction.onerror = () => reject(transaction.error);
-        });
-        return entries.map(({ id, file }) => ({ id, name: file.name }));
-    }
-
-    async function download(attachment) {
-        const db = await database();
-        const file = await new Promise((resolve, reject) => {
-            const request = db.transaction('files').objectStore('files').get(attachment.id);
-            request.onsuccess = () => resolve(request.result);
-            request.onerror = () => reject(request.error);
-        });
-        if (!file) throw new Error('Attachment not found');
-        const url = URL.createObjectURL(file);
+    async function download(item) {
+        const blob = await readFile(item.id);
+        const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = attachment.name;
+        link.download = item.file_name;
+        document.body.append(link);
         link.click();
+        link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    return { add, download };
-})();
+    function renderList(list, items, feedback) {
+        const urls = [];
+        const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                const image = entry.target;
+                observer.unobserve(image);
+                readFile(image.dataset.fileId).then((blob) => {
+                    if (!image.isConnected || !imageTypes.has(blob.type)) {
+                        image.remove();
+                        return;
+                    }
+                    const url = URL.createObjectURL(blob);
+                    urls.push(url);
+                    image.src = url;
+                }).catch(() => image.remove());
+            }
+        }, { rootMargin: '160px' });
 
-document.querySelectorAll('input[type="file"]').forEach((input) => {
-    const picker = document.createElement('span');
-    const button = document.createElement('span');
-    const selection = document.createElement('span');
-    picker.className = 'file-picker';
-    button.className = 'file-picker-button';
-    selection.className = 'file-picker-selection';
-    button.setAttribute('aria-hidden', 'true');
-    selection.setAttribute('aria-hidden', 'true');
-    input.after(picker);
-    picker.append(input, button, selection);
+        window.addEventListener('pagehide', () => {
+            observer.disconnect();
+            urls.forEach((url) => URL.revokeObjectURL(url));
+        }, { once: true });
 
-    function renderPicker() {
-        button.textContent = Language.t('Выбрать файлы', 'Choose files');
-        selection.textContent = Array.from(input.files, (file) => file.name).join(', ')
-            || Language.t('Файлы не выбраны', 'No files selected');
+        list.replaceChildren();
+        for (const item of items) {
+            const row = document.createElement('li');
+            row.className = 'attachment-item';
+            if (imageTypes.has(item.media_type)) {
+                const image = document.createElement('img');
+                image.className = 'attachment-preview';
+                image.dataset.fileId = item.id;
+                image.alt = item.file_name;
+                image.addEventListener('error', () => image.remove(), { once: true });
+                row.append(image);
+                observer.observe(image);
+            }
+
+            const name = document.createElement('span');
+            name.className = 'attachment-name';
+            name.textContent = item.file_name;
+            const button = document.createElement('button');
+            button.className = 'text-button';
+            button.type = 'button';
+            Language.setText(button, 'Скачать', 'Download');
+            button.addEventListener('click', () => download(item).catch((error) => Api.show(feedback, error)));
+            row.append(name, button);
+            list.append(row);
+        }
     }
 
-    input.addEventListener('change', renderPicker);
-    input.form.addEventListener('reset', () => queueMicrotask(renderPicker));
-    document.addEventListener('languagechange', renderPicker);
-    renderPicker();
-});
+    return { listForBug, upload, download, renderList };
+})();

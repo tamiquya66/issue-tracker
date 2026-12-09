@@ -1,39 +1,23 @@
-const { context, projectPage, params, route, canManage, get, httpUrl, id, save, setTitle, missing } = Workspace;
-const { t } = Language;
-const project = context();
-const existing = project?.software.find((item) => item.id === params.get('id'));
-
-if (project) {
-    if (!canManage(project) || project.archived || (params.has('id') && !existing)) {
+Workspace.run(() => {
+    const { context, projectPage, params, route, canManage, get, httpUrl, setTitle, missing } = Workspace;
+    const { t } = Language;
+    const project = context();
+    if (!project) return;
+    const existing = project.software.find((item) => item.id === params.get('id'));
+    if (!canManage(project) || (params.has('id') && !existing)) {
         missing(t('Действие недоступно.', 'This action is unavailable.'), route('software', { project: project.id }));
-    } else {
-        setup();
+        return;
     }
-}
 
-function setup() {
     const form = get('software-form');
     const rows = get('draft-versions');
     const cancel = existing ? route('software-details', { project: project.id, id: existing.id }) : route('software', { project: project.id });
-
-    function addRow(version) {
-        const fragment = get('version-template').content.cloneNode(true);
-        const row = fragment.firstElementChild;
-        if (version) {
-            row.dataset.id = version.id;
-            row.dataset.status = version.status;
-            row.querySelector('[name="version"]').value = version.name;
-            row.querySelector('[name="versionDate"]').value = version.date || '';
-        }
-        rows.append(fragment);
-        Language.apply();
-    }
-
     if (existing) {
         form.elements.name.value = existing.name;
-        form.elements.description.value = existing.description;
+        form.elements.description.value = existing.description || '';
         form.elements.repository.value = existing.repository;
-        existing.versions.forEach(addRow);
+        form.elements.environment.value = existing.environment || '';
+        get('add-version').closest('section').hidden = true;
     }
 
     function render() {
@@ -46,7 +30,8 @@ function setup() {
     }
 
     get('add-version').addEventListener('click', () => {
-        addRow();
+        rows.append(get('version-template').content.cloneNode(true));
+        Language.apply();
         rows.lastElementChild.querySelector('input').focus();
     });
     rows.addEventListener('click', (event) => {
@@ -57,28 +42,33 @@ function setup() {
         event.preventDefault();
         const data = new FormData(form);
         const name = data.get('name').trim();
-        const endpoint = data.get('repository').trim();
-        const versions = Array.from(rows.children, (row) => ({
-            id: row.dataset.id || id(),
-            name: row.querySelector('[name="version"]').value.trim(),
-            date: row.querySelector('[name="versionDate"]').value,
-            status: row.dataset.status || 'planned'
+        const repository = data.get('repository').trim();
+        const versions = [...rows.children].map((row) => ({
+            version_number: row.querySelector('[name="version"]').value.trim(),
+            planned_release_date: asDateTime(row.querySelector('[name="versionDate"]').value)
         }));
-        const names = versions.map((version) => version.name.toLowerCase());
+        const names = versions.map((version) => version.version_number.toLowerCase());
         if (!name || names.some((value) => !value) || new Set(names).size !== names.length) {
-            Language.setText(get('form-message'), 'Укажите название ПО и уникальные названия версий.', 'Enter a software name and unique version names.');
+            Language.setText(get('form-message'), 'Укажите название ПО и уникальные названия версий.', 'Enter a software name and unique version numbers.');
             return;
         }
-        if (endpoint && !httpUrl(endpoint)) {
+        if (repository && !httpUrl(repository)) {
             Language.setText(get('form-message'), 'Используйте ссылку HTTP или HTTPS.', 'Use an HTTP or HTTPS repository URL.');
             return;
         }
-        const item = existing || { id: id() };
-        Object.assign(item, { name, description: data.get('description').trim(), repository: endpoint, versions });
-        if (!existing) project.software.push(item);
-        save();
-        location.href = route('software-details', { project: project.id, id: item.id });
+        const payload = { name, description: data.get('description').trim(), repository_url: repository, environment: data.get('environment').trim() };
+        Api.submit(form, get('form-message'), async () => {
+            if (!existing) payload.versions = versions;
+            const path = existing ? Api.softwarePath(existing.id) : Api.projectPath(project.id) + '/software';
+            const item = await Api.softwareRequest(path, { method: existing ? 'PUT' : 'POST', data: payload });
+            location.href = route('software-details', { project: project.id, id: item.id });
+        });
     });
+
+    function asDateTime(value) {
+        return value ? value + 'T00:00:00Z' : null;
+    }
+
     document.addEventListener('languagechange', render);
     render();
-}
+});

@@ -16,4 +16,11 @@
     
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="../../frontend/**/*"
+             Link="frontend/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

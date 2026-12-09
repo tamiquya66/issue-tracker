@@ -1,4 +1,4 @@
-const { get, params, route, state, save } = Workspace;
+const { get, params, route } = Workspace;
 const { t } = Language;
 let message = null;
 
@@ -26,37 +26,37 @@ document.querySelectorAll('.password-toggle').forEach((button) => {
 });
 
 document.addEventListener('languagechange', renderMessage);
-if (params.has('reset')) {
-    showMessage('Демо сброса завершено. Можно вернуться ко входу.', 'Demo reset complete. You can sign in again.');
+const form = document.querySelector('.auth-form');
+const recovery = ['password-reset-form', 'reset-password-form'].includes(form?.id);
+if (recovery) {
+    showMessage('Восстановление пароля пока недоступно.', 'Password recovery is not available yet.');
+    form.querySelectorAll('input, button').forEach((control) => { control.disabled = true; });
+} else if (params.has('registered')) {
+    showMessage('Аккаунт создан. Теперь войдите.', 'Your account was created. You can now sign in.');
 }
 
-document.querySelector('.auth-form')?.addEventListener('submit', (event) => {
+form?.addEventListener('submit', (event) => {
     event.preventDefault();
-    const data = new FormData(event.target);
-    if (data.has('confirmPassword') && data.get('password') !== data.get('confirmPassword')) {
+    if (recovery) return;
+    const data = new FormData(form);
+    const password = data.get('password');
+    if (data.has('confirmPassword') && password !== data.get('confirmPassword')) {
         showMessage('Пароли не совпадают.', 'Passwords do not match.');
         return;
     }
-    switch (event.target.id) {
-        case 'password-reset-form':
-            showMessage('Ниже доступен демо-переход к форме нового пароля. Письмо не отправляется.', 'Use the demo link below to open the new password form. No email is sent.');
-            get('demo-reset-link').hidden = false;
-            get('demo-reset-link').querySelector('a').href = route('reset-password');
-            break;
-        case 'reset-password-form':
-            location.href = route('login', { reset: 1 });
-            break;
-        case 'register-form':
-            Object.assign(state.profile, {
-                firstName: data.get('firstName').trim(),
-                lastName: data.get('lastName').trim(),
-                email: data.get('email').trim()
-            });
-            save();
+    const email = data.get('email').trim();
+    const target = get('auth-message');
+    Api.submit(form, target, async () => {
+        message = null;
+        target.textContent = '';
+        if (form.id === 'register-form') {
+            const name = [data.get('firstName').trim(), data.get('lastName').trim()].join(' ');
+            await Api.request('/auth/register', { method: 'POST', anonymous: true, data: { name, email, password } });
+            location.href = route('login', { registered: 1 });
+        } else {
+            const session = await Api.request('/auth/login', { method: 'POST', anonymous: true, data: { email, password } });
+            Api.start(session.token);
             location.href = route('projects');
-            break;
-        case 'login-form':
-            location.href = route('projects');
-            break;
-    }
+        }
+    });
 });

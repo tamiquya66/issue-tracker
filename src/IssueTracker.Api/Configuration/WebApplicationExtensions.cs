@@ -2,6 +2,7 @@ using IssueTracker.Api.Middleware;
 using IssueTracker.Infrastructure.Persistence;
 using IssueTracker.Infrastructure.Persistence.Seeding;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 using Serilog;
 
 namespace IssueTracker.Api.Configuration;
@@ -18,6 +19,25 @@ public static class WebApplicationExtensions
         {
             app.UseSwagger();
             app.UseSwaggerUI();
+        }
+
+        var frontendPath = Path.Combine(AppContext.BaseDirectory, "frontend");
+        if (Directory.Exists(frontendPath))
+        {
+            var frontend = new PhysicalFileProvider(frontendPath);
+            app.Lifetime.ApplicationStopped.Register(frontend.Dispose);
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = frontend,
+                OnPrepareResponse = static context =>
+                {
+                    if (Path.GetExtension(context.File.Name) is ".html" or ".js" or ".css")
+                    {
+                        context.Context.Response.Headers.CacheControl = "no-cache";
+                    }
+                }
+            });
+            app.MapGet("/", () => Results.Redirect("/html/login.html"));
         }
 
         app.UseAuthentication();

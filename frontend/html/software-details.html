@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../css/project.css">
     <link rel="stylesheet" href="../css/workspace.css">
     <script src="../js/language.js" defer></script>
-    <script src="../js/demo-data.js" defer></script>
+    <script src="../js/api.js" defer></script>
     <script src="../js/workspace.js" defer></script>
     <script src="../js/dialogs.js" defer></script>
     <script src="../js/software-details.js" defer></script>
@@ -38,7 +38,7 @@
             <p class="overview-empty" id="no-versions" data-en="No versions yet." hidden>Версий пока нет.</p>
         </section>
         <dialog class="projects-dialog" id="version-dialog" aria-labelledby="version-title">
-            <h2 id="version-title" data-en="Add version">Добавить версию</h2>
+            <h2 id="version-title">Добавить версию</h2>
             <form class="workspace-form" id="version-form">
                 <label><span data-en="Version">Версия</span><input name="name" required placeholder="v1.0.0"></label>
                 <label><span data-en="Release date">Дата выпуска</span><input name="date" type="date"></label>
@@ -49,6 +49,7 @@
                 </div>
             </form>
         </dialog>
+        <p class="form-message" id="software-message" role="status"></p>
     </main>
 </body>
 </html>

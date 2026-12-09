@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../css/project.css">
     <link rel="stylesheet" href="../css/workspace.css">
     <script src="../js/language.js" defer></script>
-    <script src="../js/demo-data.js" defer></script>
+    <script src="../js/api.js" defer></script>
     <script src="../js/workspace.js" defer></script>
     <script src="../js/dialogs.js" defer></script>
     <script src="../js/bugs.js" defer></script>
@@ -33,24 +33,15 @@
                     <option value="waiting" data-en="Awaiting verification">Ожидают проверки</option>
                 </select></label>
                 <label><span data-en="Status">Статус</span><select id="status"></select></label>
-                <label><span data-en="Priority">Приоритет</span><select id="priority-filter">
-                    <option value="" data-en="All priorities">Все приоритеты</option>
-                    <option value="high" data-en="High">Высокий</option>
-                    <option value="medium" data-en="Medium">Средний</option>
-                    <option value="low" data-en="Low">Низкий</option>
-                </select></label>
-                <label><span data-en="Sort by">Сортировка</span><select id="sort">
-                    <option value="recent" data-en="Newest first">Сначала новые</option>
-                    <option value="priority" data-en="Priority">Приоритет</option>
-                    <option value="deadline" data-en="Deadline">Дедлайн</option>
-                </select></label>
+
             </div>
             <div class="table-scroll">
                 <table class="workspace-table">
-                    <thead><tr><th data-en="Issue">Баг</th><th data-en="Status">Статус</th><th data-en="Priority">Приоритет</th><th data-en="Assignee">Исполнитель</th><th data-en="Deadline">Дедлайн</th></tr></thead>
+                    <thead><tr><th data-en="Issue">Баг</th><th data-en="Status">Статус</th><th data-en="Severity">Серьёзность</th><th data-en="Assignee">Исполнитель</th></tr></thead>
                     <tbody id="bug-list"></tbody>
                 </table>
             </div>
+            <p class="form-message" id="bugs-message" role="status"></p>
             <p class="overview-empty" id="no-bugs" data-en="No matching issues." hidden>Подходящих багов пока нет.</p>
         </section>
     </main>

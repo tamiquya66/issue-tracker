@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../css/project.css">
     <link rel="stylesheet" href="../css/workspace.css">
     <script src="../js/language.js" defer></script>
-    <script src="../js/demo-data.js" defer></script>
+    <script src="../js/api.js" defer></script>
     <script src="../js/workspace.js" defer></script>
     <script src="../js/dialogs.js" defer></script>
     <script src="../js/attachments.js" defer></script>
@@ -25,6 +25,10 @@
             <div class="page-actions" id="page-actions"></div>
         </header>
         <section class="overview-panel">
+            <div class="overview-empty" id="report-setup" hidden>
+                <p id="report-setup-message"></p>
+                <a class="projects-button" id="report-setup-link" hidden></a>
+            </div>
             <form class="workspace-form" id="report-form">
                 <label><span data-en="Title">Название</span><input id="report-title" name="title" type="text" required></label>
                 <aside id="similar-issues" hidden><h2 data-en="Similar issues">Похожие баги</h2><ul class="compact-list" id="similar-list"></ul></aside>
@@ -33,12 +37,13 @@
                 <div class="form-fields">
                     <label><span data-en="Expected result">Ожидаемый результат</span><textarea name="expected" required></textarea></label>
                     <label><span data-en="Actual result">Фактический результат</span><textarea name="actual" required></textarea></label>
-                    <label><span data-en="Software">ПО</span><select id="report-software" name="softwareId"></select></label>
-                    <label><span data-en="Version">Версия</span><select id="report-version" name="version"></select></label>
+                    <label><span data-en="Software">ПО</span><select id="report-software" name="softwareId" required></select></label>
+                    <label><span data-en="Version">Версия</span><select id="report-version" name="version" required></select></label>
                     <label><span data-en="Environment">Окружение</span><input name="environment"></label>
-                    <label><span data-en="Priority">Приоритет</span><select id="report-priority" name="priority"></select></label>
+                    <label><span data-en="Severity">Серьёзность</span><select id="report-priority" name="priority"></select></label>
                 </div>
-                <label><span data-en="Attachments">Вложения</span><input type="file" name="attachments" multiple></label>
+                <ul class="attachment-list" id="report-attachments"></ul>
+                <label><span data-en="Attach files to the issue">Прикрепить файлы к багу</span><input type="file" name="attachments" multiple></label>
                 <p class="form-message" id="form-message" role="status"></p>
                 <div class="form-actions">
                     <button class="projects-button primary-button" type="submit" id="report-submit"></button>
