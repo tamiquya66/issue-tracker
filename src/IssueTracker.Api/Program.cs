@@ -16,15 +16,21 @@ try
     Env.NoClobber().TraversePath().Load();
 
     var builder = WebApplication.CreateBuilder(args);
-    builder.WebHost.UseUrls("http://0.0.0.0:5002");
-    builder.Services.AddApplicationDependencies(builder.Configuration);
     builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
     builder.Services.AddScoped<ISoftwareRepository, SoftwareRepository>();
+    var bugsOnly = builder.Environment.IsDevelopment()
+                   && builder.Configuration.GetValue<bool>("BugsDemo:SkipDatabase");
+
+    builder.WebHost.UseUrls(bugsOnly ? "http://127.0.0.1:5002" : "http://0.0.0.0:5002");
+    builder.Services.AddApplicationDependencies(builder.Configuration, bugsOnly);
 
     var app = builder.Build();
 
-    await app.ApplyMigrationsAsync();
-    await app.SeedDataAsync();
+    if (!bugsOnly)
+    {
+        await app.ApplyMigrationsAsync();
+        await app.SeedDataAsync();
+    }
 
     app.ConfigurePipeline();
     await app.RunAsync();

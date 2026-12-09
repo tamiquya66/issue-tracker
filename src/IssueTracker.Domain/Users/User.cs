@@ -15,8 +15,9 @@ public sealed class User
 
     public string Name { get; private set; } = null!;
 
-    public bool IsActive { get; private set; }
     public UserRole Role { get; private set; } = null!;
+
+    public bool IsActive { get; private set; }
 
     public DateTimeOffset CreatedAt { get; private set; }
 

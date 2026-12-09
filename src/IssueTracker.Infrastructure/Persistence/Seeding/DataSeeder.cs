@@ -15,10 +15,11 @@ public sealed class DataSeeder(
 {
     public async Task SeedAsync(CancellationToken cancellationToken = default)
     {
-        await SeedUserAsync(cancellationToken);
+        // await SeedUserAsync(cancellationToken);
     }
 
     // ЭТО ПРИМЕР ЗАПОЛНЕНИЯ
+/*
     private async Task SeedUserAsync(
         CancellationToken cancellationToken)
     {
@@ -42,14 +43,12 @@ public sealed class DataSeeder(
 
         if (existingUser is not null)
         {
-            /*
-            if (existingUser.Role != ProjectMemberRole.Librarian)
+            if (existingUser.Role != UserRole.Librarian)
             {
                 throw new InvalidOperationException(
                     $"Пользователь {email} уже существует, " +
                     "но не имеет роли LIBRARIAN");
             }
-            */
 
             if (!existingUser.IsActive)
             {
@@ -71,7 +70,7 @@ public sealed class DataSeeder(
             emailResult.Value,
             passwordHash,
             name,
-            UserRole.Manager,
+            UserRole.Librarian,
             dateTimeProvider.UtcNow);
 
         if (userResult.IsFailure)
@@ -85,7 +84,8 @@ public sealed class DataSeeder(
         await dbContext.SaveChangesAsync(cancellationToken);
 
         logger.LogInformation(
-            "Создан руководитель проекта {Email}",
+            "Создан библиотекарь {Email}",
             email);
     }
+    */
 }

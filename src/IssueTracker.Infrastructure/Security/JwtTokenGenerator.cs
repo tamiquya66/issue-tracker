@@ -23,11 +23,11 @@ public sealed class JwtTokenGenerator(
             new Claim(
                 JwtRegisteredClaimNames.Sub,
                 user.Id.Value.ToString()),
-/*
+
             new Claim(
                 "role",
                 user.Role.Value),
-*/
+
             new Claim(
                 "session",
                 Convert.ToHexString(
