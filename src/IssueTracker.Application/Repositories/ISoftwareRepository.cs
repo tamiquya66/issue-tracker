@@ -20,7 +20,8 @@ public interface ISoftwareRepository
         CancellationToken cancellationToken = default);
 
     Task AddVersionAsync(SoftwareVersion version, CancellationToken cancellationToken = default);
-    void UpdateVersion(SoftwareVersion version);
+    Task UpdateVersionAsync(SoftwareVersion version, CancellationToken cancellationToken);
+    Task<bool> TryReleaseVersionAsync(Guid versionId, DateTime releasedAt, CancellationToken cancellationToken);
 }
 
 public record SoftwareListProjection(

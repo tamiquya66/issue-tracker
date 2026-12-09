@@ -1,27 +1,39 @@
+using CSharpFunctionalExtensions;
+using IssueTracker.Application.Errors;
 using IssueTracker.Application.Repositories;
+using IssueTracker.Application.Services;
 using IssueTracker.Application.Software.Commands.ReleaseVersion;
+using IssueTracker.Shared;
 using MediatR;
 
 namespace IssueTracker.Application.Softwares.Commands.ReleaseVersion;
 
-public class ReleaseVersionCommandHandler : IRequestHandler<ReleaseVersionCommand>
+public class ReleaseVersionCommandHandler(
+    ISoftwareRepository softwareRepository,
+    IProjectRepository projects,
+    IDateTimeProvider clock) : IRequestHandler<ReleaseVersionCommand, UnitResult<Error>>
 {
-    private readonly ISoftwareRepository _softwareRepository;
-
-    public ReleaseVersionCommandHandler(ISoftwareRepository softwareRepository)
+    public async Task<UnitResult<Error>> Handle(ReleaseVersionCommand request, CancellationToken cancellationToken)
     {
-        _softwareRepository = softwareRepository;
-    }
+        var version = await softwareRepository.GetVersionByIdAsync(request.VersionId, cancellationToken);
+        if (version is null)
+        {
+            return SoftwareErrors.VersionNotFound();
+        }
 
-    public async Task Handle(ReleaseVersionCommand request, CancellationToken cancellationToken)
-    {
-        var version = await _softwareRepository.GetVersionByIdAsync(request.VersionId, cancellationToken)
-                      ?? throw new KeyNotFoundException("Версия не найдена.");
+        var software = await softwareRepository.GetByIdAsync(version.SoftwareId, cancellationToken);
+        if (software is null)
+        {
+            return SoftwareErrors.NotFound();
+        }
 
-        if (version.IsReleased)
-            throw new InvalidOperationException("Версия уже выпущена.");
+        var accessError = await SoftwareAccess.CheckAsync(projects, software.ProjectId, request.UserId, true, cancellationToken);
+        if (accessError is not null)
+        {
+            return accessError;
+        }
 
-        version.Release();
-        _softwareRepository.UpdateVersion(version);
+        var released = await softwareRepository.TryReleaseVersionAsync(version.Id, clock.UtcNow.UtcDateTime, cancellationToken);
+        return released ? UnitResult.Success<Error>() : SoftwareErrors.AlreadyReleased();
     }
 }

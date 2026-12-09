@@ -1,35 +1,35 @@
+using CSharpFunctionalExtensions;
+using IssueTracker.Application.Errors;
 using IssueTracker.Application.Repositories;
-using IssueTracker.Application.Software.Queries.GetSoftwareVersions;
 using IssueTracker.Contracts.Softwares;
+using IssueTracker.Shared;
 using MediatR;
 
 namespace IssueTracker.Application.Softwares.Queries.GetSoftwareVersions;
 
-public class GetSoftwareVersionsQueryHandler
-    : IRequestHandler<GetSoftwareVersionsQuery, List<VersionResponse>>
+public class GetSoftwareVersionsQueryHandler(
+    ISoftwareRepository softwareRepository,
+    IProjectRepository projects) : IRequestHandler<GetSoftwareVersionsQuery, Result<List<VersionResponse>, Error>>
 {
-    private readonly ISoftwareRepository _softwareRepository;
-
-    public GetSoftwareVersionsQueryHandler(ISoftwareRepository softwareRepository)
+    public async Task<Result<List<VersionResponse>, Error>> Handle(GetSoftwareVersionsQuery request, CancellationToken cancellationToken)
     {
-        _softwareRepository = softwareRepository;
-    }
+        var software = await softwareRepository.GetByIdAsync(request.SoftwareId, cancellationToken);
+        if (software is null)
+        {
+            return SoftwareErrors.NotFound();
+        }
 
-    public async Task<List<VersionResponse>> Handle(
-        GetSoftwareVersionsQuery request,
-        CancellationToken cancellationToken)
-    {
-        var versions = await _softwareRepository.GetVersionsBySoftwareIdAsync(request.SoftwareId, cancellationToken);
+        var accessError = await SoftwareAccess.CheckAsync(projects, software.ProjectId, request.UserId, false, cancellationToken);
+        if (accessError is not null)
+        {
+            return accessError;
+        }
 
+        var versions = await softwareRepository.GetVersionsBySoftwareIdAsync(software.Id, cancellationToken);
         return versions
-            .OrderByDescending(v => v.CreatedAt)
-            .Select(v => new VersionResponse(
-                v.Id,
-                v.SoftwareId,
-                v.VersionNumber,
-                v.PlannedReleaseDate,
-                v.ReleasedAt,
-                v.IsReleased))
+            .OrderByDescending(version => version.CreatedAt)
+            .Select(version => new VersionResponse(version.Id, version.SoftwareId, version.VersionNumber,
+                version.PlannedReleaseDate, version.ReleasedAt, version.IsReleased))
             .ToList();
     }
 }

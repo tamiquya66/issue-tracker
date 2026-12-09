@@ -1,31 +1,31 @@
+using CSharpFunctionalExtensions;
+using IssueTracker.Application.Errors;
 using IssueTracker.Application.Repositories;
-using IssueTracker.Application.Softwares.Commands.UpdateSoftware;
+using IssueTracker.Shared;
 using MediatR;
 
 namespace IssueTracker.Application.Softwares.Commands.UpdateSoftware;
 
-public class UpdateSoftwareCommandHandler : IRequestHandler<UpdateSoftwareCommand>
+public class UpdateSoftwareCommandHandler(
+    ISoftwareRepository softwareRepository,
+    IProjectRepository projects) : IRequestHandler<UpdateSoftwareCommand, UnitResult<Error>>
 {
-    private readonly ISoftwareRepository _softwareRepository;
-
-    public UpdateSoftwareCommandHandler(ISoftwareRepository softwareRepository)
+    public async Task<UnitResult<Error>> Handle(UpdateSoftwareCommand request, CancellationToken cancellationToken)
     {
-        _softwareRepository = softwareRepository;
-    }
+        var software = await softwareRepository.GetByIdAsync(request.SoftwareId, cancellationToken);
+        if (software is null)
+        {
+            return SoftwareErrors.NotFound();
+        }
 
-    public async Task Handle(UpdateSoftwareCommand request, CancellationToken cancellationToken)
-    {
-        var software = await _softwareRepository.GetByIdAsync(request.SoftwareId, cancellationToken)
-                       ?? throw new KeyNotFoundException("ПО не найдено.");
+        var accessError = await SoftwareAccess.CheckAsync(projects, software.ProjectId, request.UserId, true, cancellationToken);
+        if (accessError is not null)
+        {
+            return accessError;
+        }
 
-        // проверка прав менеджера (M) ч/з ProjectId
-
-        software.Update(
-            request.Name,
-            request.Description,
-            request.RepositoryUrl,
-            request.Environment);
-
-        _softwareRepository.Update(software);
+        software.Update(request.Name, request.Description, request.RepositoryUrl, request.Environment);
+        softwareRepository.Update(software);
+        return UnitResult.Success<Error>();
     }
 }

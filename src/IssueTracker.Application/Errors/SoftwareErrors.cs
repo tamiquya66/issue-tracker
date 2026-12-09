@@ -1,9 +1,10 @@
+using IssueTracker.Shared;
+
 namespace IssueTracker.Application.Errors;
 
-public static class SoftwareErrors
+internal static class SoftwareErrors
 {
-    public const string NotFound = "Software.NotFound";
-    public const string VersionNotFound = "SoftwareVersion.NotFound";
-    public const string AlreadyReleased = "SoftwareVersion.AlreadyReleased";
-    public const string Forbidden = "Software.Forbidden";
+    internal static Error NotFound() => CommonErrors.NotFound("Software.NotFound", "ПО не найдено.");
+    internal static Error VersionNotFound() => CommonErrors.NotFound("SoftwareVersion.NotFound", "Версия не найдена.");
+    internal static Error AlreadyReleased() => CommonErrors.Conflict("SoftwareVersion.AlreadyReleased", "Версия уже выпущена.");
 }

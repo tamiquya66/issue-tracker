@@ -1,26 +1,39 @@
+using CSharpFunctionalExtensions;
+using IssueTracker.Application.Errors;
 using IssueTracker.Application.Repositories;
-using IssueTracker.Application.Softwares.Commands.UpdateVersion;
+using IssueTracker.Contracts.Softwares;
+using IssueTracker.Shared;
 using MediatR;
 
-namespace IssueTracker.Application.Software.Commands.UpdateVersion;
+namespace IssueTracker.Application.Softwares.Commands.UpdateVersion;
 
-public class UpdateVersionCommandHandler : IRequestHandler<UpdateVersionCommand>
+public class UpdateVersionCommandHandler(
+    ISoftwareRepository softwareRepository,
+    IProjectRepository projects) : IRequestHandler<UpdateVersionCommand, Result<VersionResponse, Error>>
 {
-    private readonly ISoftwareRepository _softwareRepository;
-
-    public UpdateVersionCommandHandler(ISoftwareRepository softwareRepository)
+    public async Task<Result<VersionResponse, Error>> Handle(UpdateVersionCommand request, CancellationToken cancellationToken)
     {
-        _softwareRepository = softwareRepository;
-    }
+        var software = await softwareRepository.GetByIdAsync(request.SoftwareId, cancellationToken);
+        if (software is null)
+        {
+            return SoftwareErrors.NotFound();
+        }
 
-    public async Task Handle(UpdateVersionCommand request, CancellationToken cancellationToken)
-    {
-        var version = await _softwareRepository.GetVersionByIdAsync(request.VersionId, cancellationToken)
-                      ?? throw new KeyNotFoundException("Версия не найдена.");
+        var accessError = await SoftwareAccess.CheckAsync(projects, software.ProjectId, request.UserId, true, cancellationToken);
+        if (accessError is not null)
+        {
+            return accessError;
+        }
 
-        // Проверка прав менеджера (M)
+        var version = await softwareRepository.GetVersionByIdAsync(request.VersionId, cancellationToken);
+        if (version is null || version.SoftwareId != software.Id)
+        {
+            return SoftwareErrors.VersionNotFound();
+        }
 
         version.Update(request.VersionNumber, request.PlannedReleaseDate);
-        _softwareRepository.UpdateVersion(version);
+        await softwareRepository.UpdateVersionAsync(version, cancellationToken);
+        return new VersionResponse(version.Id, version.SoftwareId, version.VersionNumber,
+            version.PlannedReleaseDate, version.ReleasedAt, version.IsReleased);
     }
 }

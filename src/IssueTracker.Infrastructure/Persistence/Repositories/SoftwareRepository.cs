@@ -76,9 +76,23 @@ public class SoftwareRepository : ISoftwareRepository
         await _dbContext.SaveChangesAsync(cancellationToken);
     }
 
-    public void UpdateVersion(SoftwareVersion version)
+    public async Task UpdateVersionAsync(SoftwareVersion version, CancellationToken cancellationToken)
     {
-        _dbContext.Set<SoftwareVersion>().Update(version);
-        _dbContext.SaveChanges();
+        var entry = _dbContext.Entry(version);
+        entry.Property(v => v.VersionNumber).IsModified = true;
+        entry.Property(v => v.PlannedReleaseDate).IsModified = true;
+        await _dbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<bool> TryReleaseVersionAsync(
+        Guid versionId, DateTime releasedAt, CancellationToken cancellationToken)
+    {
+        var updated = await _dbContext.Set<SoftwareVersion>()
+            .Where(version => version.Id == versionId && version.ReleasedAt == null)
+            .ExecuteUpdateAsync(
+                changes => changes.SetProperty(version => version.ReleasedAt, releasedAt),
+                cancellationToken);
+
+        return updated == 1;
     }
 }
