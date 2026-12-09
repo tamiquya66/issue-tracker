@@ -11,7 +11,10 @@ internal static class BugAccessPolicy
     private const string TesterRole = "TESTER";
     private const string DeveloperRole = "DEVELOPER";
 
-    internal static bool IsTester(ProjectMembership membership) =>
+    internal static bool CanReport(ProjectMembership membership) =>
+        membership.CanManage || IsTester(membership);
+
+    private static bool IsTester(ProjectMembership membership) =>
         membership.Roles.Contains(TesterRole, StringComparer.OrdinalIgnoreCase);
 
     internal static async Task<Error?> ValidateSoftwareAsync(
@@ -37,7 +40,7 @@ internal static class BugAccessPolicy
         var actions = new List<string>();
         var tester = IsTester(membership);
         var author = bug.AuthorId == userId;
-        if (tester && author)
+        if (author && CanReport(membership))
         {
             actions.Add("edit");
             if (bug.Status is BugStatus.NeedsInfo)

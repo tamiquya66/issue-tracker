@@ -27,9 +27,9 @@ public sealed class CreateBugHandler(
             return ProjectErrors.NotFound();
         }
 
-        if (!BugAccessPolicy.IsTester(membership))
+        if (!BugAccessPolicy.CanReport(membership))
         {
-            return BugErrors.TesterRequired();
+            return BugErrors.ReporterRequired();
         }
 
         var report = BugReportData.FromRequest(command.Report);
@@ -39,7 +39,7 @@ public sealed class CreateBugHandler(
             return softwareError;
         }
 
-        var bug = await bugs.CreateAsync(command.ProjectId, membership.Project.Key, command.UserId, report,
+        var bug = await bugs.CreateAsync(command.ProjectId, command.UserId, report,
             clock.UtcNow, cancellationToken);
 
         return bug.ToResponse(BugAccessPolicy.AvailableActions(bug, membership, command.UserId));

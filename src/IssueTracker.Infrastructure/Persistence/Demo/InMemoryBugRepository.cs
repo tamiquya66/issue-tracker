@@ -40,14 +40,14 @@ internal sealed class InMemoryBugRepository : IBugRepository
     }
 
     public Task<BugData> CreateAsync(
-        Guid projectId, string projectKey, UserId authorId, BugReportData report,
+        Guid projectId, UserId authorId, BugReportData report,
         DateTimeOffset createdAt, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         lock (_gate)
         {
             var number = _lastNumbers.GetValueOrDefault(projectId) + 1;
-            var key = string.Create(CultureInfo.InvariantCulture, $"{projectKey}-{number}");
+            var key = string.Create(CultureInfo.InvariantCulture, $"{BugDemoData.Project.Key}-{number}");
             var bug = new BugData(Guid.NewGuid(), projectId, number, key, authorId, createdAt, report);
             _bugs.Add(bug.Id, bug);
             _lastNumbers[projectId] = number;

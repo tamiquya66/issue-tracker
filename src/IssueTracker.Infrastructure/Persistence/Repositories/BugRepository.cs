@@ -39,7 +39,6 @@ public sealed class BugRepository(AppDbContext dbContext) : IBugRepository
 
     public async Task<BugData> CreateAsync(
         Guid projectId,
-        string projectKey,
         UserId authorId,
         BugReportData report,
         DateTimeOffset createdAt,
@@ -47,22 +46,28 @@ public sealed class BugRepository(AppDbContext dbContext) : IBugRepository
     {
         await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
 
-        var nextNumbers = await dbContext.Database
-            .SqlQuery<int>($"""
-                UPDATE projects
-                SET "LastBugNumber" = "LastBugNumber" + 1
+        // Lock the project so concurrent reports use the same current key and counter.
+        var projects = await dbContext.Set<ProjectRow>()
+            .FromSql($"""
+                SELECT * FROM projects
                 WHERE "Id" = {projectId}
-                RETURNING "LastBugNumber" AS "Value"
+                FOR UPDATE
                 """)
+            .AsTracking()
             .ToListAsync(cancellationToken);
 
-        if (nextNumbers.Count == 0)
-        {
-            throw new InvalidOperationException($"Проект {projectId} не найден при генерации номера бага.");
-        }
+        var project = projects.SingleOrDefault()
+            ?? throw new InvalidOperationException($"Проект {projectId} не найден при генерации номера бага.");
 
-        var number = nextNumbers[0];
-        var key = string.Create(CultureInfo.InvariantCulture, $"{projectKey}-{number}");
+        // A deleted or renamed project can leave reports with the same key prefix.
+        var prefix = project.Key + "-";
+        var lastUsedNumber = await dbContext.Set<BugRow>()
+            .Where(b => b.ProjectId == projectId || b.Key == prefix + b.Number.ToString())
+            .MaxAsync(b => (int?)b.Number, cancellationToken) ?? 0;
+
+        var number = Math.Max(project.LastBugNumber, lastUsedNumber) + 1;
+        project.LastBugNumber = number;
+        var key = string.Create(CultureInfo.InvariantCulture, $"{prefix}{number}");
         var bug = new BugData(Guid.NewGuid(), projectId, number, key, authorId, createdAt, report);
 
         var row = ToRow(bug);

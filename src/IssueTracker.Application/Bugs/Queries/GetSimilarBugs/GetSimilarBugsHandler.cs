@@ -23,9 +23,9 @@ public sealed partial class GetSimilarBugsHandler(IBugRepository bugs, IBugProje
             return ProjectErrors.NotFound();
         }
 
-        if (!BugAccessPolicy.IsTester(membership))
+        if (!BugAccessPolicy.CanReport(membership))
         {
-            return BugErrors.TesterRequired();
+            return BugErrors.ReporterRequired();
         }
 
         if (string.IsNullOrWhiteSpace(query.Title))

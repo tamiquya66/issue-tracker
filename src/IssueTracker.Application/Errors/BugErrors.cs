@@ -6,8 +6,8 @@ internal static class BugErrors
 {
     public static Error NotFound() => CommonErrors.NotFound("bug.not.found", "Баг не найден");
 
-    public static Error TesterRequired() =>
-        new("bug.tester.required", "Действие доступно тестировщику проекта", ErrorType.FORBIDDEN);
+    public static Error ReporterRequired() =>
+        new("bug.reporter.required", "Действие доступно руководителю или тестировщику проекта", ErrorType.FORBIDDEN);
 
     public static Error AuthorRequired() =>
         new("bug.author.required", "Баг-репорт может редактировать только его автор", ErrorType.FORBIDDEN);

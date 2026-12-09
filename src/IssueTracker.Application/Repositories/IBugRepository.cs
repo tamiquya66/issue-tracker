@@ -11,7 +11,7 @@ public interface IBugRepository
 
     // Allocate a project-local number and insert the report atomically.
     Task<BugData> CreateAsync(
-        Guid projectId, string projectKey, UserId authorId, BugReportData report,
+        Guid projectId, UserId authorId, BugReportData report,
         DateTimeOffset createdAt, CancellationToken cancellationToken);
 
     Task<bool> TryUpdateAsync(BugData bug, long expectedRevision, CancellationToken cancellationToken);

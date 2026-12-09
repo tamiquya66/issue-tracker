@@ -27,9 +27,9 @@ public sealed class UpdateBugHandler(
             return BugErrors.NotFound();
         }
 
-        if (!BugAccessPolicy.IsTester(membership))
+        if (!BugAccessPolicy.CanReport(membership))
         {
-            return BugErrors.TesterRequired();
+            return BugErrors.ReporterRequired();
         }
 
         if (bug.AuthorId != command.UserId)
