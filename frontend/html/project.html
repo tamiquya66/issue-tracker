@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обзор проекта - Squash</title>
+    <link rel="icon" href="../assets/images/squash_logo_white.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <script src="../js/language.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/workspace.js" defer></script>
+    <script src="../js/dialogs.js" defer></script>
+    <script src="../js/invite-member.js" defer></script>
+    <script src="../js/project.js" defer></script>
+</head>
+<body class="projects-page">
+    <header class="projects-header" data-workspace-header></header>
+
+    <main class="projects-layout overview-page workspace-page">
+        <nav class="overview-breadcrumbs" aria-label="Путь к проекту" data-en-label="Project path">
+            <a class="back-link return-to-projects" href="projects.html"><span aria-hidden="true">←</span> <span data-en="My projects">Мои проекты</span></a>
+            <span aria-hidden="true">/</span>
+            <span id="breadcrumb-project" aria-current="page"></span>
+        </nav>
+
+        <div class="overview-heading">
+            <div>
+                <h1 id="overview-title"></h1>
+                <ul class="project-roles overview-roles" id="overview-roles" aria-label="Мои роли" data-en-label="My roles"></ul>
+            </div>
+            <div class="overview-actions">
+                <a class="projects-button" data-project-link="edit-project" data-en="Edit" hidden>Изменить</a>
+                <button class="projects-button" id="invite-member" type="button" data-en="Invite member" hidden>Пригласить участника</button>
+                <a class="projects-button primary-button" data-project-link="report-bug" data-en="Report issue" hidden>Завести баг</a>
+            </div>
+        </div>
+        <p class="overview-message" id="project-message" role="status"></p>
+
+        <nav class="overview-nav" aria-label="Разделы проекта" data-en-label="Project sections">
+            <a href="project.html" data-section="project" aria-current="location" data-en="Overview">Обзор</a>
+            <a href="bugs.html" data-section="bugs"><span data-en="Issues">Баги</span> <span data-count="bugs"></span></a>
+            <a href="software.html" data-section="software"><span data-en="Software">ПО</span> <span data-count="software"></span></a>
+            <a href="members.html" data-section="members"><span data-en="Members">Участники</span> <span data-count="members"></span></a>
+        </nav>
+
+        <div class="overview-layout" id="overview-layout">
+            <div class="overview-column" id="overview-content">
+                <section class="overview-panel" id="description-section" aria-labelledby="description-heading">
+                    <h2 id="description-heading" data-en="Description">Описание</h2>
+                    <p class="overview-description" id="overview-description"></p>
+                </section>
+
+                <section class="overview-panel" id="project-bugs" aria-labelledby="bugs-heading">
+                    <div class="overview-panel-heading">
+                        <h2 id="bugs-heading"></h2>
+                        <a class="overview-link" id="all-bugs" href="bugs.html" data-section="bugs"><span data-en="View all issues">Все баги</span> <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="bug-table-wrap" id="bug-table-wrap" tabindex="0" role="region" aria-labelledby="bugs-heading">
+                        <table class="bug-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" data-en="Issue">Баг</th>
+                                    <th scope="col" data-en="Status">Статус</th>
+                                    <th scope="col" data-en="Severity">Серьёзность</th>
+                                    <th scope="col" data-en="Software / Version">ПО / Версия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bug-rows"></tbody>
+                        </table>
+                    </div>
+                    <p class="overview-empty" id="no-bugs" hidden data-en="No issues yet.">Здесь пока нет багов.</p>
+                </section>
+
+                <section class="overview-panel" id="project-software" aria-labelledby="software-heading">
+                    <div class="overview-panel-heading">
+                        <h2 id="software-heading" data-en="Project software">ПО проекта</h2>
+                        <span class="section-count" data-count="software"></span>
+                    </div>
+                    <ul class="software-grid" id="software-list"></ul>
+                    <p class="overview-empty" id="no-software" hidden data-en="No software yet.">В проект пока не добавили ПО.</p>
+                </section>
+            </div>
+
+            <aside class="overview-column" id="overview-sidebar" aria-label="Сведения о проекте">
+                <section class="overview-panel" id="bug-summary" aria-labelledby="summary-heading">
+                    <h2 id="summary-heading" data-en="Project issues">Баги по проекту</h2>
+                    <dl class="overview-facts bug-summary-list" id="bug-summary-list"></dl>
+                </section>
+
+                <section class="overview-panel" id="project-details" aria-labelledby="details-heading">
+                    <h2 id="details-heading" data-en="Details">Детали</h2>
+                    <dl class="overview-facts" id="project-facts"></dl>
+                </section>
+
+                <section class="overview-panel" id="project-members" aria-labelledby="members-heading">
+                    <div class="overview-panel-heading">
+                        <h2 id="members-heading" data-en="Members">Участники</h2>
+                        <span class="section-count" data-count="members"></span>
+                    </div>
+                    <ul class="overview-members" id="member-list"></ul>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+</body>
+</html>

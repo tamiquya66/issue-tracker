@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Invitation - Squash">Приглашение - Squash</title>
+    <link rel="icon" href="../assets/images/squash_logo_white.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <script src="../js/language.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/workspace.js" defer></script>
+    <script src="../js/dialogs.js" defer></script>
+    <script src="../js/invitation.js" defer></script>
+</head>
+<body class="projects-page">
+    <header class="projects-header" data-workspace-header></header>
+    <main class="projects-layout workspace-page">
+        <div id="page-back"></div>
+        <header class="page-heading">
+            <div><p id="project-label"></p><h1 data-en="Invitation">Приглашение</h1></div>
+            <div class="page-actions" id="page-actions"></div>
+        </header>
+        <section class="overview-panel" id="invitation-details">
+            <h2 id="invited-project"></h2>
+            <dl class="overview-facts">
+                <div><dt data-en="Invited by">Кто пригласил</dt><dd id="inviter"></dd></div>
+                <div><dt data-en="Roles">Роли</dt><dd id="invited-role"></dd></div>
+                <div><dt data-en="Date">Дата</dt><dd id="invited-date"></dd></div>
+            </dl>
+            <form class="workspace-form" id="invitation-form">
+                <p class="form-message" id="invitation-message" role="status"></p>
+                <div class="form-actions">
+                    <button class="projects-button primary-button" id="accept" type="submit" value="accept" data-en="Accept">Принять</button>
+                    <button class="projects-button" id="decline" type="submit" value="decline" data-en="Decline">Отклонить</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Issue report - Squash">Баг-репорт - Squash</title>
+    <link rel="icon" href="../assets/images/squash_logo_white.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <script src="../js/language.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/workspace.js" defer></script>
+    <script src="../js/dialogs.js" defer></script>
+    <script src="../js/attachments.js" defer></script>
+    <script src="../js/bug-report.js" defer></script>
+</head>
+<body class="projects-page">
+    <header class="projects-header" data-workspace-header></header>
+    <main class="projects-layout workspace-page">
+        <div id="page-back"></div>
+        <header class="page-heading">
+            <div><p id="project-label"></p><h1 data-en="Issue report">Баг-репорт</h1></div>
+            <div class="page-actions" id="page-actions"></div>
+        </header>
+        <section class="overview-panel">
+            <div class="overview-empty" id="report-setup" hidden>
+                <p id="report-setup-message"></p>
+                <a class="projects-button" id="report-setup-link" hidden></a>
+            </div>
+            <form class="workspace-form" id="report-form">
+                <label><span data-en="Title">Название</span><input id="report-title" name="title" type="text" required></label>
+                <aside id="similar-issues" hidden><h2 data-en="Similar issues">Похожие баги</h2><ul class="compact-list" id="similar-list"></ul></aside>
+                <label><span data-en="Description">Описание</span><textarea name="description" required></textarea></label>
+                <label><span data-en="Steps to reproduce">Шаги воспроизведения</span><textarea name="steps" required></textarea></label>
+                <div class="form-fields">
+                    <label><span data-en="Expected result">Ожидаемый результат</span><textarea name="expected" required></textarea></label>
+                    <label><span data-en="Actual result">Фактический результат</span><textarea name="actual" required></textarea></label>
+                    <label><span data-en="Software">ПО</span><select id="report-software" name="softwareId" required></select></label>
+                    <label><span data-en="Version">Версия</span><select id="report-version" name="version" required></select></label>
+                    <label><span data-en="Environment">Окружение</span><input name="environment"></label>
+                    <label><span data-en="Severity">Серьёзность</span><select id="report-priority" name="priority"></select></label>
+                </div>
+                <ul class="attachment-list" id="report-attachments"></ul>
+                <label><span data-en="Attach files to the issue">Прикрепить файлы к багу</span><input type="file" name="attachments" multiple></label>
+                <p class="form-message" id="form-message" role="status"></p>
+                <div class="form-actions">
+                    <button class="projects-button primary-button" type="submit" id="report-submit"></button>
+                    <button class="projects-button" type="submit" id="report-another" value="another" data-en="Save and report another">Сохранить и создать ещё</button>
+                    <a class="projects-button" id="report-cancel" data-en="Cancel">Отмена</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

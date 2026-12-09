@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en="Software details - Squash">Карточка ПО - Squash</title>
+    <link rel="icon" href="../assets/images/squash_logo_white.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    <link rel="stylesheet" href="../css/project.css">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <script src="../js/language.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/workspace.js" defer></script>
+    <script src="../js/dialogs.js" defer></script>
+    <script src="../js/software-details.js" defer></script>
+</head>
+<body class="projects-page">
+    <header class="projects-header" data-workspace-header></header>
+    <main class="projects-layout workspace-page">
+
+        <div id="page-back"></div>
+        <header class="page-heading">
+            <div><p id="project-label"></p><h1 id="software-name"></h1></div>
+            <div class="page-actions" id="page-actions"></div>
+        </header>
+        <section class="overview-panel">
+            <h2 data-en="Description">Описание</h2>
+            <p class="preserve-text" id="software-description"></p>
+            <a class="stack-link" id="repository" target="_blank" rel="noopener noreferrer" data-en="Open repository">Открыть репозиторий</a>
+        </section>
+        <section class="overview-panel">
+            <div class="section-heading"><h2 data-en="Versions">Версии</h2><button class="projects-button" type="button" id="add-version" data-en="Add version">Добавить версию</button></div>
+            <div class="table-scroll"><table class="workspace-table">
+                <thead><tr><th data-en="Version">Версия</th><th data-en="Status">Статус</th><th data-en="Date">Дата</th><th data-en="Actions">Действия</th></tr></thead>
+                <tbody id="version-list"></tbody>
+            </table></div>
+            <p class="overview-empty" id="no-versions" data-en="No versions yet." hidden>Версий пока нет.</p>
+        </section>
+        <dialog class="projects-dialog" id="version-dialog" aria-labelledby="version-title">
+            <h2 id="version-title">Добавить версию</h2>
+            <form class="workspace-form" id="version-form">
+                <label><span data-en="Version">Версия</span><input name="name" required placeholder="v1.0.0"></label>
+                <label><span data-en="Release date">Дата выпуска</span><input name="date" type="date"></label>
+                <p class="form-message" id="version-message" role="status"></p>
+                <div class="dialog-actions">
+                    <button class="projects-button" type="button" data-close-dialog data-en="Cancel">Отмена</button>
+                    <button class="projects-button primary-button" type="submit" data-en="Save">Сохранить</button>
+                </div>
+            </form>
+        </dialog>
+        <p class="form-message" id="software-message" role="status"></p>
+    </main>
+</body>
+</html>

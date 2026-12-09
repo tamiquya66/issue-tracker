@@ -23,6 +23,14 @@
     box-sizing: border-box;
 }
 
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
 body {
     margin: 0;
     background-color: #131313;
@@ -252,6 +260,17 @@ h1 {
 
 .auth-switch a:hover {
     text-decoration: underline;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.back-link > span {
+    font-size: 15px;
+    line-height: 1;
 }
 
 input:focus-visible,

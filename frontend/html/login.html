@@ -3,15 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход - Squash</title>
+    <title data-en="Sign in - Squash">Вход - Squash</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="shortcut icon" href="../assets/images/squash_logo_white.svg" type="image/x-icon">
+    <link rel="stylesheet" href="../css/workspace.css">
+    <script src="../js/language.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/workspace.js" defer></script>
     <script src="../js/auth.js" defer></script>
 </head>
-<body>
+<body class="auth-screen">
     <main class="auth-page">
-        <aside class="brand-panel" aria-label="О Squash">
-            <p class="brand-caption">Трекинг багов. Командная работа.</p>
+        <aside class="brand-panel" aria-label="О Squash" data-en-label="About Squash">
+            <p class="brand-caption" data-en="Issue tracking. Teamwork.">Трекинг багов. Командная работа.</p>
 
             <div class="brand-center">
                 <div class="brand">
@@ -22,30 +26,30 @@
             </div>
 
             <footer class="brand-footer">
-                <span>Для студенческих проектов</span>
+                <span data-en="For student projects">Для студенческих проектов</span>
                 <span>© 2026</span>
             </footer>
         </aside>
 
         <section class="auth-panel login-panel" aria-labelledby="auth-title">
             <div class="auth-content">
-                <h1 id="auth-title">Вход</h1>
-                <p class="auth-description">Войдите, чтобы продолжить работу над проектами.</p>
+                <h1 id="auth-title" data-en="Sign in">Вход</h1>
+                <p class="auth-description" data-en="Sign in to continue working on your projects.">Войдите, чтобы продолжить работу над проектами.</p>
 
-                <form class="auth-form" method="post">
+                <form class="auth-form" method="post" id="login-form">
                     <div class="form-field">
-                        <label for="email">Электронная почта</label>
+                        <label for="email" data-en="Email">Электронная почта</label>
                         <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="username" required>
                     </div>
 
                     <div class="form-field">
                         <div class="field-heading">
-                            <label for="password">Пароль</label>
-                            <a class="forgot-password" href="forgot-password.html">Забыли пароль?</a>
+                            <label for="password" data-en="Password">Пароль</label>
+                            <a class="forgot-password" href="forgot-password.html" data-en="Forgot your password?">Забыли пароль?</a>
                         </div>
                         <div class="password-field">
-                            <input type="password" id="password" name="password" placeholder="Введите пароль" autocomplete="current-password" required>
-                            <button type="button" class="password-toggle" aria-label="Показать пароль" aria-controls="password" aria-pressed="false">
+                            <input type="password" id="password" name="password" placeholder="Введите пароль" data-en-placeholder="Enter password" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle" aria-label="Показать пароль" data-en-label="Show password" aria-controls="password" aria-pressed="false">
                                 <svg class="password-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                     <path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z" stroke="currentColor" stroke-width="1.4" />
                                     <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.4" />
@@ -55,21 +59,22 @@
                         </div>
                     </div>
 
-                    <button type="button" class="auth-button">
-                        Войти
+                    <button type="submit" class="auth-button">
+                        <span data-en="Sign in">Войти</span>
                         <span aria-hidden="true">→</span>
                     </button>
                 </form>
 
+                <p class="auth-status" id="auth-message" role="status"></p>
                 <p class="auth-switch">
-                    Нет аккаунта?
-                    <a href="register.html">Зарегистрироваться</a>
+                    <span data-en="No account yet?">Нет аккаунта?</span>
+                    <a href="register.html" data-en="Sign up">Зарегистрироваться</a>
                 </p>
             </div>
 
             <p class="auth-help">
                 <span class="help-icon" aria-hidden="true">?</span>
-                Нужна помощь? Напишите нам
+                <span data-en="Need help? Contact us">Нужна помощь? Напишите нам</span>
             </p>
         </section>
     </main>
