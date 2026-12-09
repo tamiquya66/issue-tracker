@@ -296,6 +296,45 @@ namespace IssueTracker.Infrastructure.Migrations
                     b.ToTable("bug_comments", (string)null);
                 });
 
+            modelBuilder.Entity("IssueTracker.Infrastructure.Persistence.Entities.ProjectInvitationRow", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("InviteeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("InviterId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ProjectId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset?>("RespondedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.PrimitiveCollection<string[]>("Roles")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("InviteeId", "Status");
+
+                    b.ToTable("project_invitations", (string)null);
+                });
+
             modelBuilder.Entity("IssueTracker.Infrastructure.Persistence.Entities.ProjectMemberRow", b =>
                 {
                     b.Property<Guid>("ProjectId")
