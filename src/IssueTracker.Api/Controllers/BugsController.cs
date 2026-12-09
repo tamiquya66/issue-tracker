@@ -1,4 +1,5 @@
 using IssueTracker.Application.Bugs.Commands.CreateBug;
+using IssueTracker.Application.Bugs.Commands.TransitionBug;
 using IssueTracker.Application.Bugs.Commands.UpdateBug;
 using IssueTracker.Application.Bugs.Queries.GetBugById;
 using IssueTracker.Application.Bugs.Queries.GetBugs;
@@ -122,6 +123,145 @@ public sealed class BugsController : ControllerBase
         var result = await handler.Handle(new UpdateBugCommand(userId, bugId, request), cancellationToken);
         return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
     }
+    
+        [HttpPost("bugs/{bugId:guid}/start-review")]
+    [ProducesResponseType(typeof(BugResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> StartReview(
+        Guid bugId,
+        [FromServices] ICommandHandler<BugResponse, StartReviewBugCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } userId) return Unauthorized();
+        var result = await handler.Handle(new StartReviewBugCommand(userId, bugId), cancellationToken);
+        return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
+    }
+
+    [HttpPost("bugs/{bugId:guid}/plan")]
+    [ProducesResponseType(typeof(BugResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> PlanBug(
+        Guid bugId,
+        [FromBody] PlanBugRequest request,
+        [FromServices] ICommandHandler<BugResponse, PlanBugCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } userId) return Unauthorized();
+        var result = await handler.Handle(new PlanBugCommand(userId, bugId, request), cancellationToken);
+        return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
+    }
+
+    [HttpPost("bugs/{bugId:guid}/reject")]
+    [ProducesResponseType(typeof(BugResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> RejectBug(
+        Guid bugId,
+        [FromBody] RejectBugRequest request,
+        [FromServices] ICommandHandler<BugResponse, RejectBugCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } userId) return Unauthorized();
+        var result = await handler.Handle(new RejectBugCommand(userId, bugId, request), cancellationToken);
+        return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
+    }
+
+    [HttpPost("bugs/{bugId:guid}/request-clarification")]
+    [ProducesResponseType(typeof(BugResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> RequestClarification(
+        Guid bugId,
+        [FromBody] RequestClarificationRequest request,
+        [FromServices] ICommandHandler<BugResponse, RequestClarificationBugCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } userId) return Unauthorized();
+        var result = await handler.Handle(new RequestClarificationBugCommand(userId, bugId, request), cancellationToken);
+        return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
+    }
+
+    [HttpPost("bugs/{bugId:guid}/answer-clarification")]
+    [ProducesResponseType(typeof(BugResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> AnswerClarification(
+        Guid bugId,
+        [FromBody] AnswerClarificationRequest request,
+        [FromServices] ICommandHandler<BugResponse, AnswerClarificationBugCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } userId) return Unauthorized();
+        var result = await handler.Handle(new AnswerClarificationBugCommand(userId, bugId, request), cancellationToken);
+        return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
+    }
+
+    [HttpPost("bugs/{bugId:guid}/take")]
+    [ProducesResponseType(typeof(BugResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> TakeBug(
+        Guid bugId,
+        [FromServices] ICommandHandler<BugResponse, TakeBugCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } userId) return Unauthorized();
+        var result = await handler.Handle(new TakeBugCommand(userId, bugId), cancellationToken);
+        return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
+    }
+
+    [HttpPost("bugs/{bugId:guid}/mark-fixed")]
+    [ProducesResponseType(typeof(BugResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> MarkBugFixed(
+        Guid bugId,
+        [FromBody] MarkBugFixedRequest request,
+        [FromServices] ICommandHandler<BugResponse, MarkBugFixedCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } userId) return Unauthorized();
+        var result = await handler.Handle(new MarkBugFixedCommand(userId, bugId, request), cancellationToken);
+        return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
+    }
+
+    [HttpPost("bugs/{bugId:guid}/close")]
+    [ProducesResponseType(typeof(BugResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> CloseBug(
+        Guid bugId,
+        [FromServices] ICommandHandler<BugResponse, CloseBugCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } userId) return Unauthorized();
+        var result = await handler.Handle(new CloseBugCommand(userId, bugId), cancellationToken);
+        return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
+    }
+
+    [HttpPost("bugs/{bugId:guid}/return-for-rework")]
+    [ProducesResponseType(typeof(BugResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> ReturnBugForRework(
+        Guid bugId,
+        [FromBody] ReturnBugForReworkRequest request,
+        [FromServices] ICommandHandler<BugResponse, ReturnBugForReworkCommand> handler,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } userId) return Unauthorized();
+        var result = await handler.Handle(new ReturnBugForReworkCommand(userId, bugId, request), cancellationToken);
+        return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
+    }
+
 
     private UserId? GetActorId()
     {
