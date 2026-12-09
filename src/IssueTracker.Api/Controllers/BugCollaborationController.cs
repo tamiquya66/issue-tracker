@@ -1,6 +1,7 @@
 ﻿using IssueTracker.Application.Attachments;
 using IssueTracker.Application.Attachments.Commands.UploadAttachment;
 using IssueTracker.Application.Attachments.Queries.DownloadAttachment;
+using IssueTracker.Application.Attachments.Queries.GetBugAttachments;
 using IssueTracker.Application.Bugs.Queries.GetBugHistory;
 using IssueTracker.Application.Comments.Commands.CreateComment;
 using IssueTracker.Application.Comments.Queries.GetComments;
@@ -66,6 +67,23 @@ public sealed class BugCollaborationController : ControllerBase
         return result.IsFailure
             ? FromError(result.Error)
             : CreatedAtAction(nameof(GetComments), new { bugId }, result.Value);
+    }
+
+    [HttpGet("bugs/{bugId:guid}/attachments")]
+    [ProducesResponseType(typeof(IReadOnlyList<AttachmentResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetBugAttachments(
+        Guid bugId,
+        [FromServices] IQueryHandler<IReadOnlyList<AttachmentResponse>, GetBugAttachmentsQuery> handler,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } userId)
+        {
+            return Unauthorized();
+        }
+
+        var result = await handler.Handle(new GetBugAttachmentsQuery(userId, bugId), cancellationToken);
+        return result.IsFailure ? FromError(result.Error) : Ok(result.Value);
     }
 
     [HttpPost("bugs/{bugId:guid}/attachments")]
