@@ -4,6 +4,8 @@ using IssueTracker.Application.Projects.Commands.UpdateProject;
 using IssueTracker.Application.Projects.Queries.GetProjectById;
 using IssueTracker.Application.Projects.Queries.GetProjects;
 using IssueTracker.Application.Repositories;
+using IssueTracker.Application.Services;
+using IssueTracker.Contracts.Invitations;
 using IssueTracker.Contracts.Projects;
 using IssueTracker.Domain.Users;
 using IssueTracker.Shared;
@@ -20,7 +22,6 @@ namespace IssueTracker.Api.Controllers;
 [ProducesResponseType(StatusCodes.Status401Unauthorized)]
 public sealed class ProjectsController : ControllerBase
 {
-    
     public sealed record SetProjectMemberRequest(Guid UserId, List<string> Roles);
 
     [HttpGet("{projectId:guid}/members")]
@@ -33,7 +34,7 @@ public sealed class ProjectsController : ControllerBase
         {
             return Unauthorized();
         }
-        
+
         var membership = await projectRepository.GetForUserAsync(projectId, currentUserId, cancellationToken);
         if (membership is null)
         {
@@ -55,7 +56,7 @@ public sealed class ProjectsController : ControllerBase
         {
             return Unauthorized();
         }
-        
+
         var membership = await projectRepository.GetForUserAsync(projectId, currentUserId, cancellationToken);
         if (membership is null)
         {
@@ -82,7 +83,57 @@ public sealed class ProjectsController : ControllerBase
         return NoContent();
     }
 
-    
+    [HttpPost("{projectId:guid}/invitations")]
+    [ProducesResponseType(typeof(InvitationResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> InviteToProject(
+        Guid projectId,
+        [FromBody] InviteMemberRequest request,
+        [FromServices] IProjectRepository projectRepository,
+        [FromServices] IProjectInvitationRepository invitationRepository,
+        [FromServices] IDateTimeProvider dateTimeProvider,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } currentUserId)
+        {
+            return Unauthorized();
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Email))
+        {
+            return BadRequest("Email обязателен.");
+        }
+
+        var membership = await projectRepository.GetForUserAsync(projectId, currentUserId, cancellationToken);
+        if (membership is null)
+        {
+            return NotFound("Проект не найден или у вас нет к нему доступа.");
+        }
+
+        if (!membership.CanManage)
+        {
+            return Forbid();
+        }
+
+        var (invitation, error) = await invitationRepository.CreateAsync(
+            projectId,
+            currentUserId,
+            request.Email,
+            request.Roles ?? [],
+            dateTimeProvider.UtcNow,
+            cancellationToken);
+
+        if (error is not null)
+        {
+            return BadRequest(error);
+        }
+
+        return StatusCode(StatusCodes.Status201Created, invitation);
+    }
+
+
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<ProjectResponse>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetProjects(
