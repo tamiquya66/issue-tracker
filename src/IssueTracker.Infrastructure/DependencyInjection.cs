@@ -35,11 +35,12 @@ public static class DependencyInjection
     public static IServiceCollection AddBugDemo(this IServiceCollection services)
     {
         services.AddSingleton<IDateTimeProvider, DateTimeProvider>();
-        services.AddSingleton<IBugProjectReader, InMemoryBugProjectReader>();
-        services.AddSingleton<IBugRepository, InMemoryBugRepository>();
-        services.AddSingleton<ICommentRepository, InMemoryCommentRepository>();
-        services.AddSingleton<IAttachmentRepository, InMemoryAttachmentRepository>();
-        services.AddSingleton<IFileStorage, InMemoryFileStorage>();
+        services.AddScoped<IBugProjectReader, BugProjectReader>();
+        services.AddScoped<IBugRepository, BugRepository>();
+        services.AddScoped<ICommentRepository, CommentRepository>();
+        services.AddScoped<IAttachmentRepository, AttachmentRepository>();
+        services.AddSingleton<IFileStorage, LocalFileStorage>();
+
 
         return services;
     }

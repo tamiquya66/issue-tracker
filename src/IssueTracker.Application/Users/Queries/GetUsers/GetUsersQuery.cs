@@ -3,6 +3,6 @@ using IssueTracker.Shared.Abstractions;
 namespace IssueTracker.Application.Users.Queries.GetUsers;
 
 public sealed record GetUsersQuery(
-    Guid ProjectId,
+    //Guid ProjectId,
     int Page,
     int Limit) : IQuery;

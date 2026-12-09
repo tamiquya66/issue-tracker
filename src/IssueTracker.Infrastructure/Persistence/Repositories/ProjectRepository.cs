@@ -161,4 +161,62 @@ public sealed class ProjectRepository : IProjectRepository
         _dbContext.Set<ProjectRow>().Attach(stub);
         _dbContext.Set<ProjectRow>().Remove(stub);
     }
+    
+    public async Task<IReadOnlyList<ProjectMemberInfo>> ListMembersAsync(
+        Guid projectId,
+        CancellationToken cancellationToken)
+    {
+        var items = await (
+                from member in _dbContext.Set<ProjectMemberRow>().AsNoTracking()
+                join user in _dbContext.Users.AsNoTracking()
+                    on member.UserId equals user.Id
+                where member.ProjectId == projectId && member.IsActive
+                select new
+                {
+                    UserId = user.Id.Value,
+                    user.Name,
+                    Email = user.Email.Value,
+                    member.Roles,
+                    member.IsActive
+                })
+            .ToListAsync(cancellationToken);
+
+        return items
+            .Select(x => new ProjectMemberInfo(x.UserId, x.Name, x.Email, x.Roles, x.IsActive))
+            .ToArray();
+    }
+
+    public async Task UpsertMemberAsync(
+        Guid projectId,
+        UserId userId,
+        IReadOnlyList<string> roles,
+        CancellationToken cancellationToken)
+    {
+        var normalizedRoles = roles
+            .Where(r => !string.IsNullOrWhiteSpace(r))
+            .Select(r => r.Trim().ToUpperInvariant())
+            .Distinct()
+            .ToArray();
+
+        var existing = await _dbContext.Set<ProjectMemberRow>()
+            .FirstOrDefaultAsync(pm => pm.ProjectId == projectId && pm.UserId == userId, cancellationToken);
+
+        if (existing is not null)
+        {
+            existing.Roles = normalizedRoles;
+            existing.IsActive = true;
+        }
+        else
+        {
+            _dbContext.Set<ProjectMemberRow>().Add(new ProjectMemberRow
+            {
+                ProjectId = projectId,
+                UserId = userId,
+                Roles = normalizedRoles,
+                IsActive = true
+            });
+        }
+
+        await _dbContext.SaveChangesAsync(cancellationToken);
+    }
 }

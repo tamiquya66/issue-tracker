@@ -3,6 +3,7 @@ using IssueTracker.Application.Projects.Commands.DeleteProject;
 using IssueTracker.Application.Projects.Commands.UpdateProject;
 using IssueTracker.Application.Projects.Queries.GetProjectById;
 using IssueTracker.Application.Projects.Queries.GetProjects;
+using IssueTracker.Application.Repositories;
 using IssueTracker.Contracts.Projects;
 using IssueTracker.Domain.Users;
 using IssueTracker.Shared;
@@ -19,6 +20,69 @@ namespace IssueTracker.Api.Controllers;
 [ProducesResponseType(StatusCodes.Status401Unauthorized)]
 public sealed class ProjectsController : ControllerBase
 {
+    
+    public sealed record SetProjectMemberRequest(Guid UserId, List<string> Roles);
+
+    [HttpGet("{projectId:guid}/members")]
+    public async Task<IActionResult> GetProjectMembers(
+        Guid projectId,
+        [FromServices] IProjectRepository projectRepository,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } currentUserId)
+        {
+            return Unauthorized();
+        }
+        
+        var membership = await projectRepository.GetForUserAsync(projectId, currentUserId, cancellationToken);
+        if (membership is null)
+        {
+            return NotFound();
+        }
+
+        var members = await projectRepository.ListMembersAsync(projectId, cancellationToken);
+        return Ok(members);
+    }
+
+    [HttpPut("{projectId:guid}/members")]
+    public async Task<IActionResult> SetProjectMember(
+        Guid projectId,
+        [FromBody] SetProjectMemberRequest request,
+        [FromServices] IProjectRepository projectRepository,
+        CancellationToken cancellationToken)
+    {
+        if (GetActorId() is not { } currentUserId)
+        {
+            return Unauthorized();
+        }
+        
+        var membership = await projectRepository.GetForUserAsync(projectId, currentUserId, cancellationToken);
+        if (membership is null)
+        {
+            return NotFound();
+        }
+
+        if (!membership.CanManage)
+        {
+            return Forbid();
+        }
+
+        var targetUserResult = UserId.Create(request.UserId);
+        if (targetUserResult.IsFailure)
+        {
+            return BadRequest(targetUserResult.Error.Message);
+        }
+
+        await projectRepository.UpsertMemberAsync(
+            projectId,
+            targetUserResult.Value,
+            request.Roles,
+            cancellationToken);
+
+        return NoContent();
+    }
+
+    
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<ProjectResponse>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetProjects(

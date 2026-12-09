@@ -16,18 +16,16 @@ namespace IssueTracker.Api.Controllers;
 [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
 public sealed class UsersController : ControllerBase
 {
-    [HttpGet("projects/{projectId:guid}/users")]
+    [HttpGet("users")]
     [ProducesResponseType(typeof(GetUsersResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    public async Task<IActionResult> GetByProject(
-        [FromRoute] Guid projectId,
+    public async Task<IActionResult> GetUsers(
         [FromQuery] GetUsersRequest request,
         [FromServices] IQueryHandler<GetUsersResponse, GetUsersQuery> handler,
         CancellationToken cancellationToken)
     {
         var query = new GetUsersQuery(
-            projectId,
             request.Page,
             request.Limit);
 

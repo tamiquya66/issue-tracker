@@ -1,17 +1,25 @@
 using IssueTracker.Application.Projects;
 using IssueTracker.Application.Repositories;
 using IssueTracker.Domain.Users;
+using Microsoft.Extensions.Logging;
 
 namespace IssueTracker.Infrastructure.Persistence.Demo;
 
-internal sealed class InMemoryBugProjectReader : IBugProjectReader
+internal sealed class InMemoryBugProjectReader(
+    ILogger<InMemoryBugProjectReader> logger) : IBugProjectReader
 {
     public Task<ProjectMembership?> GetMembershipAsync(
-        Guid projectId, UserId userId, CancellationToken cancellationToken)
+        Guid projectId, UserId userId,
+        CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+        var testLogVar = Task.FromResult<ProjectMembership?>(null);
+        logger.LogWarning(
+            "ОПААААААА!!! {testLogVar}",
+            Task.FromResult<ProjectMembership?>(null));
         if (projectId != BugDemoData.ProjectId)
         {
+            
             return Task.FromResult<ProjectMembership?>(null);
         }
 
@@ -43,6 +51,6 @@ internal sealed class InMemoryBugProjectReader : IBugProjectReader
     {
         cancellationToken.ThrowIfCancellationRequested();
         return Task.FromResult(softwareId == BugDemoData.SoftwareId
-            && (versionId == BugDemoData.VersionId || versionId == BugDemoData.FixedVersionId));
+                               && (versionId == BugDemoData.VersionId || versionId == BugDemoData.FixedVersionId));
     }
 }

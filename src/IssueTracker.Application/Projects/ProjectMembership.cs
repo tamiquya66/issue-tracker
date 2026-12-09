@@ -6,5 +6,5 @@ public sealed record ProjectMembership(
 {
     public const string ManagerRole = "MANAGER";
 
-    internal bool CanManage => Roles.Contains(ManagerRole, StringComparer.OrdinalIgnoreCase);
+    public bool CanManage => Roles.Contains(ManagerRole, StringComparer.OrdinalIgnoreCase);
 }

@@ -47,7 +47,7 @@ public sealed class RegisterHandler(
             emailResult.Value,
             passwordHash,
             command.Name,
-            UserRole.User,
+            UserRole.Tester,
             dateTimeProvider.UtcNow);
 
         if (userResult.IsFailure)

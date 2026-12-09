@@ -3,7 +3,7 @@ using IssueTracker.Domain.Users;
 
 namespace IssueTracker.Infrastructure.Persistence.Entities;
 
-internal sealed class BugRow
+public sealed class BugRow
 {
     public Guid Id { get; set; }
     public Guid ProjectId { get; set; }

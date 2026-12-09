@@ -16,6 +16,7 @@ public sealed class GetUsersHandler(
         GetUsersQuery query,
         CancellationToken cancellationToken)
     {
+        /*
         if (query.ProjectId == Guid.Empty)
         {
             return CommonErrors.Validation(
@@ -23,6 +24,7 @@ public sealed class GetUsersHandler(
                 "Идентификатор проекта не может быть пустым",
                 "project_id");
         }
+        */
 
         if (query.Page < 1)
         {
@@ -41,7 +43,7 @@ public sealed class GetUsersHandler(
         }
 
         var filter = new UserSearchFilter(
-            query.ProjectId,
+            //query.ProjectId,
             query.Page,
             query.Limit);
 
